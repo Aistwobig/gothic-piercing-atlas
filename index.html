@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thorn &amp; Steel · A Gothic Piercing Atlas</title>
+  <meta name="description" content="An interactive gothic piercing atlas: spin a low-poly 3D model and explore every piercing, from lobe to industrial.">
+  <meta name="theme-color" content="#0c0712">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2v28M8 10h16' stroke='%23ff2a55' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Thorn and Steel, home">
+      <span class="sigil" aria-hidden="true">✠</span>
+      <span class="title">Thorn &amp; Steel</span>
+    </a>
+    <p class="tagline">A gothic piercing atlas</p>
+  </header>
+
+  <main class="layout">
+    <nav class="menu" id="menu" aria-label="Piercing types"></nav>
+
+    <section class="stage" id="stage" aria-label="3D model, drag to rotate">
+      <svg class="arch" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="rose" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ff2a55" stop-opacity=".35"/><stop offset=".6" stop-color="#6b1fa8" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#6b1fa8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M30 600 V230 Q30 70 200 18 Q370 70 370 230 V600" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M48 600 V236 Q48 92 200 42 Q352 92 352 236 V600" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>
+        <g class="rosewin" transform="translate(200 150)">
+          <circle r="64" fill="url(#rose)"/>
+          <circle r="58" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle r="20" fill="none" stroke="currentColor" stroke-width="1"/>
+          <g stroke="currentColor" stroke-width=".8" fill="none">
+            <path d="M0-58V58M-58 0H58M-41-41 41 41M41-41-41 41"/>
+            <circle cy="-39" r="17"/><circle cy="39" r="17"/><circle cx="-39" r="17"/><circle cx="39" r="17"/>
+            <circle cx="-27.6" cy="-27.6" r="13"/><circle cx="27.6" cy="27.6" r="13"/><circle cx="27.6" cy="-27.6" r="13"/><circle cx="-27.6" cy="27.6" r="13"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="toolbar" role="toolbar" aria-label="View controls">
+        <button type="button" id="btn-spin" aria-pressed="true" title="Auto-rotate 360°"><span aria-hidden="true">⟳</span> 360°</button>
+        <button type="button" id="btn-home" title="Reset view"><span aria-hidden="true">⌂</span> Full view</button>
+        <button type="button" id="btn-all" aria-pressed="true" title="Show every piece of jewelry"><span aria-hidden="true">✦</span> All jewelry</button>
+      </div>
+      <p class="hint">Drag to turn · scroll to zoom · click a jewel</p>
+      <div class="tooltip" id="tooltip" role="status"></div>
+      <noscript><p class="nojs">This atlas needs JavaScript and WebGL to show the 3D model.</p></noscript>
+    </section>
+
+    <aside class="info" id="info"></aside>
+  </main>
+
+  <footer class="foot">
+    <p>Pain and healing times are typical ranges and differ for everyone. Always visit a licensed, reputable piercer.</p>
+    <p class="made">made with love, in the dark ♡</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
