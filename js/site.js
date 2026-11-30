@@ -20,6 +20,20 @@ export const SITE = {
 };
 
 // ================================================================
+//  PRICES shown on each piercing's card in the 3D atlas (from the Instagram price posts).
+//  Piercings not listed here show "Ask for price".
+// ================================================================
+export const PRICES = {
+  lobe: "₱250 · ₱200 one side",
+  helix: "₱350 · triple ₱750",
+  tragus: "₱350",
+  conch: "₱350",
+  nostril: "₱350",
+  septum: "₱350",
+  eyebrow: "₱350",
+};
+
+// ================================================================
 //  GALLERY: put photos in the  images/gallery/  folder, then list them here.
 //  Square-ish photos look best. Until there are photos, empty frames are shown.
 //  { src: "images/gallery/helix.jpg", caption: "Double helix, healed" },

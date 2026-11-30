@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { CATEGORIES, PIERCINGS } from "./data.js";
 import { buildScene } from "./model.js";
+import { PRICES } from "./site.js";
 
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage");
@@ -121,6 +122,7 @@ function renderInfo(p) {
         <div><dt>Pain</dt><dd class="pain" aria-label="${p.pain} out of 5">${thorns(p.pain)}</dd></div>
         <div><dt>Healing</dt><dd>${p.heal}</dd></div>
         <div class="wide"><dt>Jewelry</dt><dd>${p.jewelry}</dd></div>
+        <div class="wide price"><dt>Price</dt><dd>${PRICES[p.id] || "Ask for price"}</dd></div>
       </dl>
       <p class="tip"><span>✠</span>${p.tip}</p>
       <nav class="step">

@@ -91,3 +91,7 @@ html { scroll-behavior: smooth; }
 .lb-nav.prev { left: -22px; } .lb-nav.next { right: -22px; }
 .lb-close:hover, .lb-nav:hover { border-color: rgba(255, 42, 85, .6); background: rgba(122, 15, 46, .9); }
 @media (max-width: 760px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .lb-nav.prev { left: 4px; } .lb-nav.next { right: 4px; } .lb-close { right: 4px; } }
+
+/* price row on the atlas card */
+.facts .price { border-color: rgba(255, 42, 85, .4); background: linear-gradient(90deg, rgba(255, 42, 85, .12), rgba(138, 77, 255, .06)); }
+.facts .price dd { color: #fff; }
