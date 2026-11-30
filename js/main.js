@@ -25,6 +25,7 @@ const HOME = { pos: new THREE.Vector3(0, 0.95, 7.3), target: new THREE.Vector3(0
 camera.position.copy(HOME.pos);
 
 const controls = new OrbitControls(camera, renderer.domElement);
+if (new URLSearchParams(location.search).has("debug")) window.__view = { camera, get controls() { return controls; } };   // for testing
 controls.target.copy(HOME.target);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
@@ -43,7 +44,8 @@ const candle = new THREE.PointLight(0xff7a3c, 6, 6, 2); candle.position.set(0, -
 
 // her VRoid model; if it can't load (e.g. opened without a server), fall back to the built-in model
 let built;
-try { built = await loadSeika("models/seika.glb"); }
+const MODEL_VERSION = 2;                              // bump this whenever models/seika.glb changes, so browsers fetch the new one
+try { built = await loadSeika(`models/seika.glb?v=${MODEL_VERSION}`); }
 catch (err) { console.warn("Could not load models/seika.glb, using the built-in model.", err); built = buildScene(); }
 const { root, spots, jewelry } = built;
 if (built.minDistance) controls.minDistance = built.minDistance;
