@@ -28,3 +28,16 @@ then open http://localhost:5500
 Link straight to a piercing with a hash, e.g. `index.html#daith`.
 
 *Pain and healing times are typical ranges and differ for everyone. Always visit a licensed, reputable piercer.*
+
+## Her 3D model (VRoid)
+
+The atlas loads `models/seika.glb`, a low-poly version of the VRoid model. To update it after changing her in VRoid Studio:
+
+1. In VRoid Studio: **Export → Export as VRM** (turn on polygon reduction, texture atlas 1024).
+2. Run Blender in the background to make the low-poly `.glb` (arms down, fewer polygons, flat-shaded faces, smaller textures):
+   ```
+   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P tools/make_lowpoly.py -- "path/to/her.vrm" models/seika.glb
+   ```
+3. Reload the site. The piercing spots are found on the model automatically (`js/seika.js`).
+
+If `models/seika.glb` can't load (for example when `index.html` is opened without a local server), the site falls back to the built-in model.
