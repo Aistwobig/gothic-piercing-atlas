@@ -91,6 +91,21 @@ function renderReviews() {
   $("#review-cta").href = dmLink();
 }
 
+// ------------------------------------------------------------------ contact
+function renderContact() {
+  const rows = [
+    SITE.location && { ic: "pin", t: "Service area", v: esc(SITE.location), sub: SITE.locationNote && esc(SITE.locationNote) },
+    SITE.instagram && { ic: "instagram", t: "Message us", v: `<a href="${dmLink()}" target="_blank" rel="noopener">DM @${esc(SITE.instagram)}</a>`, sub: "Fastest way to reach us" },
+    SITE.piercer && { ic: "instagram", t: "Your piercer", v: `<a href="https://instagram.com/${esc(SITE.piercer)}" target="_blank" rel="noopener">@${esc(SITE.piercer)}</a>` },
+    SITE.phone && { ic: "phone", t: "Call / text", v: `<a href="tel:${esc(SITE.phone.replace(/\s/g, ""))}">${esc(SITE.phone)}</a>` },
+    SITE.whatsapp && { ic: "whatsapp", t: "WhatsApp", v: `<a href="https://wa.me/${esc(SITE.whatsapp)}" target="_blank" rel="noopener">Chat on WhatsApp</a>` },
+    SITE.email && { ic: "email", t: "Email", v: `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` },
+    SITE.hours && { ic: "clock", t: "Hours", v: esc(SITE.hours) },
+  ].filter(Boolean);
+  $("#contact-list").innerHTML = rows.map((r) => `
+    <div class="c-item">${icon(r.ic)}<div><small>${r.t}</small><p>${r.v}</p>${r.sub ? `<em>${r.sub}</em>` : ""}</div></div>`).join("");
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -101,4 +116,5 @@ function reveal() {
 renderSocials();
 renderGallery();
 renderReviews();
+renderContact();
 reveal();

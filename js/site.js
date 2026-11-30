@@ -15,7 +15,9 @@ export const SITE = {
   email: "",               // e.g. "seika@example.com"; booking requests open an email to this
   phone: "",               // e.g. "+63 912 345 6789"
   whatsapp: "",            // number with country code, digits only, e.g. "639123456789"
-  location: "",            // e.g. "Studio name, Street, City"
+  location: "San Fernando, Angeles City & Mexico, Pampanga",   // service area (from the Instagram bio)
+  locationNote: "Additional fee for Angeles & Mexico.",
+  piercer: "seika.zcx",    // the piercer's own Instagram, without @
   hours: "",               // e.g. "Tue–Sat · 11am–7pm"
 };
 
