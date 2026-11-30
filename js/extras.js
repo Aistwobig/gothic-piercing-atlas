@@ -109,6 +109,15 @@ function renderContact() {
     <div class="c-item">${icon(r.ic)}<div><small>${r.t}</small><p>${r.v}</p>${r.sub ? `<em>${r.sub}</em>` : ""}</div></div>`).join("");
 }
 
+// ------------------------------------------------------------------ marquee (prices from MENU, so they always match the price list)
+function renderMarquee() {
+  const price = (n) => peso(MENU.flatMap((g) => g.items).find((x) => x.name === n).price);
+  const bits = ["Gothic piercings in Pampanga", "San Fernando · Angeles City · Mexico",
+    ...["Lobe", "Helix", "Septum"].map((n) => `${n} ${price(n)}`), "Book through Instagram"];
+  const line = bits.map((b) => `✠ ${b} `).join("") + "  ";
+  $("#marquee").innerHTML = `<span>${esc(line)}</span><span>${esc(line)}</span>`;
+}
+
 // ------------------------------------------------------------------ price list
 function renderMenu() {
   $("#menu-grid").innerHTML = MENU.map((g) => `
@@ -278,6 +287,7 @@ renderSocials();
 renderGallery();
 renderReviews();
 renderMenu();
+renderMarquee();
 renderContact();
 setupBooking();
 setupNav();
