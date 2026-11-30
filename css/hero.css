@@ -23,7 +23,7 @@
   font-size: clamp(66px, 13vw, 190px);
 }
 .hero-title > * { display: block; animation: rise-in .9s cubic-bezier(.16, 1, .3, 1) both; }
-.hero-sub { margin: 18px 0 26px; max-width: 520px; font-size: 21px; color: #e3d2dc; animation: rise-in .8s .35s both; }
+.hero-sub { margin: 18px 0 26px; max-width: 520px; font-size: 21px; color: #e6dbd6; animation: rise-in .8s .35s both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* main call to action */

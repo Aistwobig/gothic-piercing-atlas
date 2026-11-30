@@ -1,15 +1,14 @@
 :root {
-  --ink: #0c0712;
-  --night: #140b1c;
-  --plum: #2a1236;
-  --violet: #8a4dff;
-  --blood: #ff2a55;
-  --blood-hi: #ff4d70;
-  --wine: #7a0f2e;
-  --bone: #efe4ea;
-  --ash: #a998b3;
-  --line: rgba(239, 228, 234, 0.14);
-  --glass: rgba(20, 11, 28, 0.72);
+  --ink: #0b0809;
+  --night: #151012;
+  --plum: #2b1418;
+  --blood: #e3264c;
+  --blood-hi: #f2405f;
+  --wine: #6e0f25;
+  --bone: #f0e7e2;
+  --ash: #b9aba6;
+  --line: rgba(240, 231, 226, 0.14);
+  --glass: rgba(21, 16, 18, 0.78);
   --black: "UnifrakturMaguntia", "Old English Text MT", serif;
   --caps: "Cinzel", "Trajan Pro", Georgia, serif;
   --body: "Cormorant Garamond", Garamond, Georgia, serif;
@@ -34,16 +33,13 @@ button { font: inherit; color: inherit; }
 .bg {
   position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(60% 50% at 50% 38%, rgba(122, 15, 46, 0.35), transparent 70%),
-    radial-gradient(40% 35% at 15% 85%, rgba(107, 31, 168, 0.25), transparent 70%),
-    radial-gradient(35% 30% at 88% 12%, rgba(138, 77, 255, 0.18), transparent 70%),
-    linear-gradient(180deg, #0f0816 0%, #07040a 100%);
+    radial-gradient(60% 45% at 50% 30%, rgba(110, 15, 37, 0.22), transparent 70%),
+    #0b0809;
 }
 .bg::after {   /* vignette + faint stone grain */
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.75) 100%),
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 5px);
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
 }
 
 /* ---------- layout ---------- */
@@ -83,11 +79,11 @@ button { font: inherit; color: inherit; }
   transition: background .25s, border-color .25s, transform .2s, color .2s;
 }
 .cat button i { font-style: normal; opacity: 0; transform: translateX(-6px); transition: .25s; color: var(--blood); }
-.cat button:hover { background: rgba(138, 77, 255, 0.12); transform: translateX(3px); }
+.cat button:hover { background: rgba(240, 231, 226, 0.06); transform: translateX(3px); }
 .cat button:hover i { opacity: 1; transform: none; }
 .cat button.active {
-  background: linear-gradient(90deg, rgba(255, 42, 85, 0.22), rgba(138, 77, 255, 0.12));
-  border-color: rgba(255, 42, 85, 0.45);
+  background: rgba(227, 38, 76, 0.2);
+  border-color: rgba(227, 38, 76, 0.45);
   color: #fff;
 }
 .cat button.active i { opacity: 1; transform: none; }
@@ -100,7 +96,7 @@ button { font: inherit; color: inherit; }
   border-radius: 200px 200px 12px 12px / 120px 120px 12px 12px;   /* pointed-arch-ish window */
   overflow: hidden;
   border: 1px solid var(--line);
-  background: radial-gradient(70% 60% at 50% 40%, rgba(42, 18, 54, 0.65), rgba(12, 7, 18, 0.2) 70%);
+  background: radial-gradient(70% 60% at 50% 40%, rgba(43, 20, 24, 0.55), rgba(11, 8, 9, 0.2) 70%);
   box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
 }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; z-index: 1; }
@@ -110,15 +106,15 @@ button { font: inherit; color: inherit; }
 .toolbar {
   position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50% 0;
   display: flex; gap: 6px; padding: 6px; border-radius: 999px;
-  background: rgba(12, 7, 18, 0.75); border: 1px solid var(--line); backdrop-filter: blur(8px);
+  background: rgba(11, 8, 9, 0.75); border: 1px solid var(--line); backdrop-filter: blur(8px);
 }
 .toolbar button {
   border: 1px solid transparent; background: none; border-radius: 999px; padding: 6px 14px;
   font-family: var(--caps); font-size: 12px; letter-spacing: .12em; cursor: pointer; white-space: nowrap;
   transition: background .2s, border-color .2s, color .2s;
 }
-.toolbar button:hover { background: rgba(138, 77, 255, 0.18); }
-.toolbar button[aria-pressed="true"] { border-color: rgba(255, 42, 85, 0.55); color: #fff; background: rgba(255, 42, 85, 0.16); }
+.toolbar button:hover { background: rgba(240, 231, 226, 0.08); }
+.toolbar button[aria-pressed="true"] { border-color: rgba(227, 38, 76, 0.55); color: #fff; background: rgba(227, 38, 76, 0.16); }
 .hint {
   position: absolute; z-index: 2; top: 14px; left: 0; right: 0; margin: 0; text-align: center;
   font-family: var(--caps); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--ash); opacity: .75;
@@ -127,7 +123,7 @@ button { font: inherit; color: inherit; }
 .tooltip {
   position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none;
   padding: 4px 10px; border-radius: 8px; font-family: var(--caps); font-size: 12px; letter-spacing: .1em;
-  background: rgba(122, 15, 46, 0.9); border: 1px solid rgba(255, 42, 85, 0.6); color: #fff;
+  background: rgba(122, 15, 46, 0.9); border: 1px solid rgba(227, 38, 76, 0.6); color: #fff;
   opacity: 0; transition: opacity .15s;
 }
 .tooltip.show { opacity: 1; }
@@ -157,17 +153,17 @@ button { font: inherit; color: inherit; }
 .pain { display: flex; gap: 3px; padding-top: 4px; }
 .thorn { width: 18px; height: 18px; fill: rgba(239, 228, 234, 0.16); transition: fill .3s; }
 .thorn.on { fill: var(--blood); }
-.tip { display: flex; gap: 10px; margin: 0 0 16px; font-style: italic; color: #e3d2dc; }
-.tip span { color: var(--violet); font-style: normal; }
+.tip { display: flex; gap: 10px; margin: 0 0 16px; font-style: italic; color: #e6dbd6; }
+.tip span { color: var(--blood); font-style: normal; }
 .step { display: flex; justify-content: space-between; gap: 8px; }
 .step button {
   background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer;
   font-family: var(--caps); font-size: 11px; letter-spacing: .1em; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   transition: border-color .2s, background .2s;
 }
-.step button:hover { border-color: rgba(255, 42, 85, 0.6); background: rgba(255, 42, 85, 0.1); }
+.step button:hover { border-color: rgba(227, 38, 76, 0.6); background: rgba(227, 38, 76, 0.1); }
 .intro h2 { font-size: 40px; }
-.intro p { color: #e3d2dc; }
+.intro p { color: #e6dbd6; }
 .howto { margin: 12px 0 0; padding: 0; list-style: none; }
 .howto li { padding: 6px 0; border-top: 1px solid var(--line); }
 .howto b { font-family: var(--caps); font-size: 13px; letter-spacing: .1em; color: var(--blood); font-weight: 700; }
@@ -175,7 +171,7 @@ button { font: inherit; color: inherit; }
 /* ---------- footer ---------- */
 .foot { text-align: center; padding: 6px 24px 18px; font-size: 15px; color: var(--ash); }
 .foot p { margin: 2px 0; }
-.made { font-family: var(--caps); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #ff5c7c; }
+.made { font-family: var(--caps); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #ff6b82; }
 
 /* ---------- page entrance ---------- */
 .top, .menu, .stage, .info { opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s; }
@@ -213,4 +209,4 @@ h1, h2, h3 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
 ::selection { background: rgba(179, 18, 63, .6); color: #fff; }
 input, textarea { caret-color: var(--blood); }
-html { scrollbar-color: #5a1a3a #0c0712; }
+html { scrollbar-color: #4a1a22 #0b0809; }

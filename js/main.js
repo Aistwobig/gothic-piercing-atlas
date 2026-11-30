@@ -19,7 +19,7 @@ renderer.toneMappingExposure = 1.15;
 stage.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x0c0712, 7, 16);
+scene.fog = new THREE.Fog(0x0b0809, 7, 16);
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 60);
 const HOME = { pos: new THREE.Vector3(0, 0.95, 7.3), target: new THREE.Vector3(0, 0.4, 0) };
 camera.position.copy(HOME.pos);
