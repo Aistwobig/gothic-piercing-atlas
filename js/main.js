@@ -48,7 +48,6 @@ catch (err) { console.warn("Could not load models/seika.glb, using the built-in 
 const { root, spots, jewelry } = built;
 if (built.minDistance) controls.minDistance = built.minDistance;
 if (built.ps1) stage.classList.add("ps1");          // low-res render scaled up with hard pixels (see resize)
-if (built.halfBody) stage.classList.add("half");    // bust: fade out the bottom edge
 scene.add(root);
 // metal needs something to reflect, or it renders black: give ONLY the jewelry a studio reflection map
 const envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;

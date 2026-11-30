@@ -263,7 +263,6 @@ fieldset.bf legend { margin-bottom: 8px; padding: 0; }
 
 /* PS1 mode for the 3D view: hard pixels, and the bust fades out at the bottom */
 .stage.ps1 canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
-.stage.half canvas { -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 97%); mask-image: linear-gradient(180deg, #000 74%, transparent 97%); }
 
 /* ---------------------------------------------------------------- price list */
 .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }

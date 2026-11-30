@@ -5,7 +5,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const TOP_Y = 2.2, BOTTOM_Y = -1.55;      // the bust fills the stage from here to here (scene units)
+const TOP_Y = 2.2, BOTTOM_Y = -1.55;      // her bust (head down to the waist) fills the stage from here to here (scene units)
+const WAIST = 0.585;                      // the waist, as a share of her height from the feet; the rest of her continues below the frame
 
 // ------------------------------------------------------------------ PS1 look
 // The original PlayStation lit models per vertex, snapped vertices to whole screen pixels (the famous wobble),
@@ -74,11 +75,12 @@ export async function loadSeika(url) {
     m.dispose();
   });
 
-  // ---------------------------------------------------------------- size: the bust fills the stage
+  // ---------------------------------------------------------------- size: the bust fills the stage, her legs go on below it
   const box = new THREE.Box3().setFromObject(model);
-  const s = (TOP_Y - BOTTOM_Y) / (box.max.y - box.min.y);
+  const waistY = box.min.y + WAIST * (box.max.y - box.min.y);
+  const s = (TOP_Y - BOTTOM_Y) / (box.max.y - waistY);
   model.scale.setScalar(s);
-  model.position.set(-((box.min.x + box.max.x) / 2) * s, BOTTOM_Y - box.min.y * s, -((box.min.z + box.max.z) / 2) * s);
+  model.position.set(-((box.min.x + box.max.x) / 2) * s, BOTTOM_Y - waistY * s, -((box.min.z + box.max.z) / 2) * s);
   root.updateMatrixWorld(true);
 
   const meshes = (re) => { const a = []; model.traverse((o) => o.isMesh && re.test(o.material.name) && a.push(o)); return a; };
@@ -257,7 +259,7 @@ export async function loadSeika(url) {
     return best;
   };
   const bodyFront = (x, y) => cast(all, V(x, y, 9), V(0, 0, -1));
-  const belly = bareSkin(cx, chinY - 2.8 * H, chinY - 1.0 * H);
+  const belly = bareSkin(cx, Math.max(chinY - 2.8 * H, BOTTOM_Y), chinY - 1.0 * H);   // stop at the waist, or it finds her legs
   const navel = bodyFront(cx, belly ? belly[0] + 0.32 * (belly[1] - belly[0]) : chinY - 1.7 * H);
   const nv = navel.p, D = 0.25 * H;                           // D spaces out the dangly navel piece
   ball("navel", nv.clone().add(V(0, 0.2 * D, 0.06 * D)), 0.014);

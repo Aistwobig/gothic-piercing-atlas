@@ -1,16 +1,19 @@
 """Turns the VRoid export (.vrm) into the PS1-style half-body model the website uses (models/seika.glb).
 
 Run with Blender (no window opens):
-  "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P tools/make_lowpoly.py -- <input.vrm> models/seika.glb
+  "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P tools/make_lowpoly.py -- <input.vrm> models/seika.glb [cut]
+
+The site frames her as a bust but keeps her whole body, so she never looks chopped off when she turns.
+Pass a cut (e.g. 0.585 = keep everything above 58.5% of her height) only if you really want the mesh cut.
 
 What it does:
   1. imports the VRM (it is a glTF file inside)
   2. brings the arms down from the T-pose and bakes that pose into the mesh
   3. drops the face expressions and the skeleton (the site shows her standing still)
-  4. keeps only the upper half of her body (a bust, cut at the hips)
+  4. (optional) cuts away everything below a given height
   5. cuts the polygons down to PS1 level (a few thousand triangles)
   6. shrinks every texture to PS1 size (256 px) and removes the thumbnail
-  6. exports a small .glb
+  7. exports a small .glb
 """
 import math
 import os
@@ -25,7 +28,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 SRC, DST = argv[0], argv[1]
 RATIO = {"face": 0.25, "body": 0.12, "hair": 0.07}     # share of triangles kept per mesh
 ARM_DOWN = 68                                           # degrees the arms come down from the T-pose
-CUT = 0.585                                             # keep everything above this share of her height
+CUT = float(argv[2]) if len(argv) > 2 else None          # optional: keep only what is above this share of her height
 TEX_MAX = 256
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -81,16 +84,17 @@ for o in list(bpy.data.objects):          # spring-bone colliders, empties...
     if o.type != "MESH":
         bpy.data.objects.remove(o, do_unlink=True)
 
-# ---------------------------------------------------------------- half body: delete everything below the hips
-import bmesh
-zs = [(o.matrix_world @ v.co).z for o in meshes for v in o.data.vertices]
-cut_z = min(zs) + CUT * (max(zs) - min(zs))
-print(f"height {min(zs):.3f}..{max(zs):.3f}, cut at {cut_z:.3f}")
-for o in meshes:
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if (o.matrix_world @ v.co).z < cut_z], context="VERTS")
-    bm.to_mesh(o.data); bm.free()
-meshes = [o for o in meshes if len(o.data.polygons)]
+# ---------------------------------------------------------------- optional: delete everything below a height
+if CUT:
+    import bmesh
+    zs = [(o.matrix_world @ v.co).z for o in meshes for v in o.data.vertices]
+    cut_z = min(zs) + CUT * (max(zs) - min(zs))
+    print(f"height {min(zs):.3f}..{max(zs):.3f}, cut at {cut_z:.3f}")
+    for o in meshes:
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if (o.matrix_world @ v.co).z < cut_z], context="VERTS")
+        bm.to_mesh(o.data); bm.free()
+    meshes = [o for o in meshes if len(o.data.polygons)]
 
 # ---------------------------------------------------------------- low poly
 for o in meshes:
