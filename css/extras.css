@@ -139,3 +139,60 @@ html { scroll-behavior: smooth; }
 .c-item em { display: block; color: var(--ash); font-size: 15px; }
 .c-item a { color: #fff; text-decoration-color: rgba(255, 42, 85, .6); text-underline-offset: 3px; }
 .c-item a:hover { color: var(--blood); }
+
+/* booking form */
+.book-form, .bf-done { position: relative; max-width: 820px; margin: 0 auto; }
+.bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.bf { display: flex; flex-direction: column; gap: 6px; font-family: var(--caps); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash); margin: 0 0 16px; }
+.bf small { text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: 14px; }
+fieldset.bf { border: 0; padding: 0; }
+fieldset.bf legend { margin-bottom: 8px; padding: 0; }
+.req { color: var(--blood); }
+.bf input, .bf select, .bf textarea {
+  font: inherit; font-family: var(--body); font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--bone);
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; outline: 0;
+  transition: border-color .2s, box-shadow .2s, background .2s; color-scheme: dark; width: 100%;
+}
+.bf select option, .bf select optgroup { background: #1b1023; color: var(--bone); }
+.bf input::placeholder, .bf textarea::placeholder { color: rgba(169, 152, 179, .7); }
+.bf input:focus, .bf select:focus, .bf textarea:focus { border-color: rgba(255, 42, 85, .7); box-shadow: 0 0 0 3px rgba(255, 42, 85, .15); background: rgba(255, 42, 85, .05); }
+.bf textarea { resize: vertical; }
+.err { display: none; color: #ff7d95; }
+.tried .bf :invalid { border-color: rgba(255, 90, 120, .8); }
+.tried .bf:has(:invalid) .err { display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); font-family: var(--body); font-size: 17px;
+  letter-spacing: 0; text-transform: none; color: var(--bone); transition: background .2s, border-color .2s, color .2s;
+}
+.chip:hover span { border-color: rgba(255, 42, 85, .45); }
+.chip input:checked + span { background: rgba(255, 42, 85, .18); border-color: rgba(255, 42, 85, .7); color: #fff; box-shadow: 0 0 18px -6px rgba(255, 42, 85, .8); }
+.chip input:focus-visible + span { outline: 2px solid var(--blood); outline-offset: 2px; }
+.tick { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; cursor: pointer; font-size: 18px; }
+.tick input { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--ash); border-radius: 5px; margin: 0; flex: none; display: grid; place-items: center; cursor: pointer; transition: .2s; }
+.tick input::after { content: "✓"; color: #fff; font-size: 14px; transform: scale(0); transition: transform .15s; }
+.tick input:checked { background: var(--blood); border-color: var(--blood); }
+.tick input:checked::after { transform: scale(1); }
+.tick input:focus-visible { outline: 2px solid var(--blood); outline-offset: 2px; }
+.tried .tick input:invalid { border-color: #ff7d95; box-shadow: 0 0 0 3px rgba(255, 90, 120, .2); }
+.bf-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.bf-total { margin: 0; font-size: 19px; }
+.bf-total b { color: #fff; }
+.bf-done { text-align: center; animation: rise .5s both; }
+.bf-done h3 { margin: 4px 0 6px; font-family: var(--black); font-weight: 400; font-size: 40px; color: #fff; }
+.bf-done pre {
+  text-align: left; white-space: pre-wrap; font-family: var(--body); font-size: 17px; margin: 16px auto 0; max-width: 520px;
+  background: rgba(255, 255, 255, .04); border: 1px dashed rgba(255, 42, 85, .4); border-radius: 14px; padding: 14px 18px;
+}
+.bf-done .center { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* "Book this piercing" on the atlas card */
+.book-this {
+  display: block; text-align: center; margin: 0 0 14px; padding: 9px; border-radius: 999px; text-decoration: none; color: #fff;
+  font-family: var(--caps); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--wine), #b3123f); border: 1px solid rgba(255, 42, 85, .6); transition: filter .2s, transform .2s;
+}
+.book-this:hover { filter: brightness(1.15); transform: translateY(-1px); }
+@media (max-width: 760px) { .bf-grid { grid-template-columns: 1fr; gap: 0; } .bf-foot .btn { width: 100%; justify-content: center; } }

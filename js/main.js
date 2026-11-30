@@ -125,6 +125,7 @@ function renderInfo(p) {
         <div class="wide price"><dt>Price</dt><dd>${PRICES[p.id] || "Ask for price"}</dd></div>
       </dl>
       <p class="tip"><span>✠</span>${p.tip}</p>
+      <a class="book-this" href="#book" data-book="${p.id}">✠ Book this piercing</a>
       <nav class="step">
         <button type="button" data-step="-1">‹ ${PIERCINGS[(i - 1 + PIERCINGS.length) % PIERCINGS.length].name}</button>
         <button type="button" data-step="1">${PIERCINGS[(i + 1) % PIERCINGS.length].name} ›</button>

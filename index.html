@@ -30,6 +30,7 @@
     <nav class="topnav" aria-label="Sections">
       <a href="#stage">Atlas</a>
       <a href="#gallery">Gallery</a>
+      <a href="#book" class="cta">Book now</a>
       <a href="#reviews">Reviews</a>
       <a href="#socials">Socials</a>
       <a href="#contact">Contact</a>
@@ -91,6 +92,62 @@
       <button type="button" class="lb-nav next" data-nav="1" aria-label="Next photo">›</button>
       <p></p>
     </dialog>
+
+    <!-- ============================== BOOKING ============================== -->
+    <section class="extra" id="book" aria-labelledby="book-h">
+      <div class="sec-head">
+        <p class="eyebrow">Claim your spot</p>
+        <h2 id="book-h">Book an appointment</h2>
+        <p>Fill this in and press send. Your request is copied and Instagram opens, so you can paste it to us in a DM.</p>
+      </div>
+      <form class="book-form" id="book-form" novalidate>
+        <div class="bf-grid">
+          <label class="bf"><span>Your name <span class="req">*</span></span>
+            <input name="name" required autocomplete="name" placeholder="e.g. Seika Cruz">
+            <small class="err">Please tell us your name.</small></label>
+          <label class="bf"><span>Instagram or phone <span class="req">*</span></span>
+            <input name="contact" required placeholder="@yourname or 09xx xxx xxxx">
+            <small class="err">We need a way to reach you.</small></label>
+          <label class="bf"><span>Piercing <span class="req">*</span></span>
+            <select name="piercing" id="bf-piercing" required><option value="">Choose a piercing…</option></select>
+            <small class="err">Choose a piercing.</small></label>
+          <label class="bf"><span>Preferred date <span class="req">*</span></span>
+            <input name="date" id="bf-date" type="date" required>
+            <small class="err">Pick a date from today on.</small></label>
+        </div>
+        <fieldset class="bf">
+          <legend>Area</legend>
+          <div class="chips" id="bf-area"></div>
+        </fieldset>
+        <fieldset class="bf">
+          <legend>Preferred time</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="time" value="Morning" checked><span>Morning</span></label>
+            <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+            <label class="chip"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+          </div>
+        </fieldset>
+        <label class="bf"><span>Notes <small>(optional)</small></span>
+          <textarea name="notes" rows="3" placeholder="Jewelry you like, questions, allergies…"></textarea></label>
+        <label class="tick"><input type="checkbox" name="first"> This is my first piercing</label>
+        <label class="tick"><input type="checkbox" name="age" required> I'm 18+, or I'll come with a parent/guardian <span class="req">*</span></label>
+        <div class="bf-foot">
+          <p class="bf-total" id="bf-total"></p>
+          <button type="submit" class="btn">✠ Send booking request</button>
+        </div>
+      </form>
+      <div class="bf-done" id="bf-done" hidden>
+        <p class="eyebrow">Almost done</p>
+        <h3>Your request is copied!</h3>
+        <p>Paste it into the Instagram chat that just opened and send it. We'll reply to confirm your slot.</p>
+        <pre id="bf-msg"></pre>
+        <p class="center">
+          <a class="btn" id="bf-open" target="_blank" rel="noopener">Open Instagram DM</a>
+          <button type="button" class="btn ghost" id="bf-copy">Copy again</button>
+          <button type="button" class="btn ghost" id="bf-again">New request</button>
+        </p>
+      </div>
+    </section>
 
     <!-- ============================== REVIEWS ============================== -->
     <section class="extra" id="reviews" aria-labelledby="reviews-h">

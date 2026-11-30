@@ -1,5 +1,6 @@
 // The sections under the 3D atlas. All the details come from site.js.
-import { SITE, GALLERY, REVIEWS } from "./site.js";
+import { SITE, GALLERY, REVIEWS, PRICES } from "./site.js";
+import { CATEGORIES, PIERCINGS } from "./data.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -106,6 +107,59 @@ function renderContact() {
     <div class="c-item">${icon(r.ic)}<div><small>${r.t}</small><p>${r.v}</p>${r.sub ? `<em>${r.sub}</em>` : ""}</div></div>`).join("");
 }
 
+// ------------------------------------------------------------------ booking
+function setupBooking() {
+  const form = $("#book-form"), sel = $("#bf-piercing"), date = $("#bf-date"), done = $("#bf-done");
+  sel.innerHTML += CATEGORIES.map((c) => `<optgroup label="${c.name}">${PIERCINGS.filter((p) => p.cat === c.id)
+    .map((p) => `<option value="${p.id}">${p.name}${PRICES[p.id] ? " · " + PRICES[p.id] : ""}</option>`).join("")}</optgroup>`).join("");
+  const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  date.min = iso(new Date());
+  $("#bf-area").innerHTML = (SITE.areas || []).map((a, i) =>
+    `<label class="chip"><input type="radio" name="area" value="${esc(a)}"${i ? "" : " checked"}><span>${esc(a)}</span></label>`).join("");
+  const total = () => {
+    const p = PIERCINGS.find((x) => x.id === sel.value);
+    $("#bf-total").innerHTML = p ? `${esc(p.name)}: <b>${esc(PRICES[p.id] || "price on request")}</b>` : "";
+  };
+  sel.addEventListener("change", total);
+
+  // "Book this piercing" buttons elsewhere on the page (e.g. the atlas card)
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-book]");
+    if (b) { sel.value = b.dataset.book; total(); }
+  });
+
+  let msg = "";
+  const copy = () => navigator.clipboard?.writeText(msg).catch(() => {});
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.classList.add("tried");
+    if (!form.checkValidity()) { form.querySelector(":invalid")?.focus(); return; }
+    const f = new FormData(form), p = PIERCINGS.find((x) => x.id === f.get("piercing"));
+    const when = new Date(f.get("date") + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    msg = [
+      `Hi ${SITE.name}! I'd like to book a piercing ✠`,
+      `Name: ${f.get("name")}`,
+      `Contact: ${f.get("contact")}`,
+      `Piercing: ${p.name}${PRICES[p.id] ? ` (${PRICES[p.id]})` : ""}`,
+      f.get("area") && `Area: ${f.get("area")}`,
+      `Date: ${when}, ${f.get("time")}`,
+      f.get("first") && "This is my first piercing.",
+      f.get("notes") && `Notes: ${f.get("notes")}`,
+    ].filter(Boolean).join("\n");
+    $("#bf-msg").textContent = msg;
+    const link = SITE.instagram ? dmLink()
+      : SITE.email ? `mailto:${SITE.email}?subject=${encodeURIComponent("Booking request: " + p.name)}&body=${encodeURIComponent(msg)}` : "#contact";
+    $("#bf-open").href = link;
+    $("#bf-open").textContent = SITE.instagram ? "Open Instagram DM" : "Open email";
+    copy();
+    window.open(link, "_blank", "noopener");
+    form.hidden = true; done.hidden = false;
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("#bf-copy").addEventListener("click", (e) => { copy(); e.target.textContent = "Copied ✓"; setTimeout(() => (e.target.textContent = "Copy again"), 1500); });
+  $("#bf-again").addEventListener("click", () => { form.reset(); form.classList.remove("tried"); total(); done.hidden = true; form.hidden = false; });
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -117,4 +171,5 @@ renderSocials();
 renderGallery();
 renderReviews();
 renderContact();
+setupBooking();
 reveal();

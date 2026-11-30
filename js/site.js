@@ -17,6 +17,7 @@ export const SITE = {
   whatsapp: "",            // number with country code, digits only, e.g. "639123456789"
   location: "San Fernando, Angeles City & Mexico, Pampanga",   // service area (from the Instagram bio)
   locationNote: "Additional fee for Angeles & Mexico.",
+  areas: ["San Fernando", "Angeles City (+ fee)", "Mexico (+ fee)"],   // choices on the booking form
   piercer: "seika.zcx",    // the piercer's own Instagram, without @
   hours: "",               // e.g. "Tue–Sat · 11am–7pm"
 };
