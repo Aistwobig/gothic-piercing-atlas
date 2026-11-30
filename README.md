@@ -1,4 +1,4 @@
-# Thorn & Steel · A Gothic Piercing Atlas
+# pierce.w.seika · A Gothic Piercing Atlas
 
 An interactive gothic piercing guide. A low-poly, anime-style 3D model you can spin 360°.
 Pick any piercing (ear, face, mouth or body) and the camera glides to it, makes the jewelry glow,

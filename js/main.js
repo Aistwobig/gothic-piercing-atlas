@@ -19,7 +19,7 @@ stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x0c0712, 7, 16);
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 60);
-const HOME = { pos: new THREE.Vector3(0, 0.8, 6.6), target: new THREE.Vector3(0, 0.3, 0) };
+const HOME = { pos: new THREE.Vector3(0, 0.95, 7.3), target: new THREE.Vector3(0, 0.4, 0) };
 camera.position.copy(HOME.pos);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -160,7 +160,7 @@ function select(id, { fly = true } = {}) {
   const fit = camera.aspect < 1 ? 1 / Math.sqrt(camera.aspect) : 1;          // back off a little on tall/narrow screens
   if (fly) flyTo(s.focus.clone().addScaledVector(s.dir, s.dist * fit), s.focus.clone());
   history.replaceState(null, "", `#${id}`);
-  document.title = `${p.name} · Thorn & Steel`;
+  document.title = `${p.name} · pierce.w.seika`;
 }
 
 function goHome() {
@@ -171,7 +171,7 @@ function goHome() {
   halo.material.opacity = 0;
   flyTo(HOME.pos.clone(), HOME.target.clone());
   history.replaceState(null, "", location.pathname);
-  document.title = "Thorn & Steel · A Gothic Piercing Atlas";
+  document.title = "pierce.w.seika · A Gothic Piercing Atlas";
 }
 
 function applyJewelryVisibility() {
