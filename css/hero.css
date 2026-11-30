@@ -88,3 +88,31 @@
   .marquee span { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none; } }
+
+/* ---------- footer: links + giant wordmark with a bat flying across ---------- */
+.foot { padding: 120px 16px 26px; overflow: hidden; }
+@media (max-width: 760px) { .foot { padding-top: 90px; } }
+.foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 14px; }
+.foot-links a { color: var(--bone); text-decoration: none; font-size: 18px; }
+.foot-links a:hover { color: var(--blood); text-decoration: underline; text-underline-offset: 4px; }
+.wordmark { position: relative; margin: 26px auto 6px; max-width: 1300px; line-height: .85; user-select: none; }
+.wm, .wm-shadow { display: block; font-family: var(--black); font-size: clamp(64px, 15.5vw, 230px); white-space: nowrap; }
+.wm {
+  position: relative; z-index: 1;
+  background: linear-gradient(180deg, #fff 15%, #e6d2dc 50%, #8d6f82 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wm i, .wm-shadow i { font-style: normal; color: var(--blood); -webkit-text-fill-color: var(--blood); }
+.wm-shadow { position: absolute; inset: 0; z-index: 0; color: #5c0a22; translate: 7px 9px; }
+.wm-shadow i { -webkit-text-fill-color: #3b0716; color: #3b0716; }
+.wordmark::after {   /* a pool of reflection under the letters */
+  content: ""; display: block; height: 18px; margin: 6px 8% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 42, 85, .35), transparent);
+}
+.bat { position: absolute; z-index: 2; width: clamp(38px, 5vw, 64px); top: -8%; left: -10%; fill: #12030a; filter: drop-shadow(0 0 6px rgba(255, 42, 85, .6));
+       animation: bat-fly 14s linear infinite, flap .28s ease-in-out infinite alternate; }
+@keyframes bat-fly {
+  0% { left: -10%; top: 10%; } 25% { top: -12%; } 50% { top: 20%; } 75% { top: -6%; } 100% { left: 108%; top: 8%; }
+}
+@keyframes flap { to { scale: 1 .55; } }
+.made { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .bat { display: none; } }

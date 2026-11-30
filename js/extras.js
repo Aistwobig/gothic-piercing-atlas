@@ -264,4 +264,6 @@ renderContact();
 setupBooking();
 setupNav();
 setupHero();
+$("#year").textContent = new Date().getFullYear();
+document.querySelectorAll(".foot-links a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goTo(document.querySelector(a.getAttribute("href"))); }));
 reveal();
