@@ -130,10 +130,10 @@ function renderInfo(p) {
         <div><dt>Pain</dt><dd class="pain" aria-label="${p.pain} out of 5">${thorns(p.pain)}</dd></div>
         <div><dt>Healing</dt><dd>${p.heal}</dd></div>
         <div class="wide"><dt>Jewelry</dt><dd>${p.jewelry}</dd></div>
-        <div class="wide price"><dt>Price</dt><dd>${PRICES[p.id] || "Ask for price"}</dd></div>
+        <div class="wide price"><dt>Price</dt><dd>${PRICES[p.id] || "Not offered"}</dd></div>
       </dl>
       <p class="tip"><span>✠</span>${p.tip}</p>
-      <a class="book-this" href="#book" data-book="${p.id}">✠ Book this piercing</a>
+      ${PRICES[p.id] ? `<a class="book-this" href="#book" data-book="${p.id}">✠ Book this piercing</a>` : ""}
       <nav class="step">
         <button type="button" data-step="-1">‹ ${PIERCINGS[(i - 1 + PIERCINGS.length) % PIERCINGS.length].name}</button>
         <button type="button" data-step="1">${PIERCINGS[(i + 1) % PIERCINGS.length].name} ›</button>

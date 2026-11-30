@@ -23,18 +23,53 @@ export const SITE = {
 };
 
 // ================================================================
-//  PRICES shown on each piercing's card in the 3D atlas (from the Instagram price posts).
-//  Piercings not listed here show "Ask for price".
+//  MENU: the piercings Seika offers and their prices.
+//  This list fills the price list, the booking form and the price on each atlas card.
+//  `id` links an item to the same piercing on the 3D model (leave it out if the model doesn't show it).
+//  Atlas piercings that are not on this menu show "Not offered".
 // ================================================================
-export const PRICES = {
-  lobe: "₱250 · ₱200 one side",
-  helix: "₱350 · triple ₱750",
-  tragus: "₱350",
-  conch: "₱350",
-  nostril: "₱350",
-  septum: "₱350",
-  eyebrow: "₱350",
-};
+export const MENU = [
+  { group: "Facial & Body", items: [
+    { name: "Navel", price: 500, id: "navel" },
+    { name: "Nostril", price: 350, id: "nostril" },
+    { name: "Septum", price: 350, id: "septum" },
+    { name: "Eyebrow", price: 350, id: "eyebrow" },
+    { name: "Horizontal Eyebrow", price: 500 },
+    { name: "Bridge", price: 450, id: "bridge" },
+  ] },
+  { group: "Oral & Lip", items: [
+    { name: "Smiley", price: 400 },
+    { name: "Snake Bites", price: 450, id: "snake-bites" },
+    { name: "Spider Bites", price: 500 },
+    { name: "Shark Bites", price: 600 },
+    { name: "Medusa", price: 450, id: "medusa" },
+    { name: "Side Labret", price: 350 },
+    { name: "Vertical Labret", price: 350 },
+    { name: "Central Labret", price: 350, id: "labret" },
+    { name: "Dahlia", price: 450 },
+    { name: "Tongue", price: 450 },
+    { name: "Monroe", price: 350, id: "monroe" },
+    { name: "Jestrum", price: 400 },
+  ] },
+  { group: "Ear", items: [
+    { name: "Lobe", price: 250, id: "lobe" },
+    { name: "Upper Lobe", price: 250, id: "upper-lobe" },
+    { name: "Helix", price: 300, id: "helix" },
+    { name: "Triple Helix", price: 750 },
+    { name: "Industrial", price: 450, id: "industrial" },
+    { name: "Rook", price: 400, id: "rook" },
+    { name: "Daith", price: 400, id: "daith" },
+    { name: "Conch", price: 350, id: "conch" },
+    { name: "Tragus", price: 350, id: "tragus" },
+    { name: "Flat", price: 350 },
+    { name: "Forward Helix", price: 400, id: "forward-helix" },
+  ] },
+];
+
+export const peso = (n) => "₱" + n.toLocaleString("en-PH");
+// atlas id -> price text, e.g. PRICES.helix = "₱300"
+export const PRICES = Object.fromEntries(MENU.flatMap((g) => g.items).filter((i) => i.id).map((i) => [i.id, peso(i.price)]));
+PRICES.helix += " · triple ₱750";
 
 // ================================================================
 //  REVIEWS: paste real reviews from clients here (ask them first!).

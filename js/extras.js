@@ -1,6 +1,5 @@
 // The sections under the 3D atlas. All the details come from site.js.
-import { SITE, GALLERY, REVIEWS, PRICES } from "./site.js";
-import { CATEGORIES, PIERCINGS } from "./data.js";
+import { SITE, GALLERY, REVIEWS, MENU, peso } from "./site.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -113,22 +112,28 @@ function renderContact() {
 // ------------------------------------------------------------------ booking
 function setupBooking() {
   const form = $("#book-form"), sel = $("#bf-piercing"), date = $("#bf-date"), done = $("#bf-done");
-  sel.innerHTML += CATEGORIES.map((c) => `<optgroup label="${c.name}">${PIERCINGS.filter((p) => p.cat === c.id)
-    .map((p) => `<option value="${p.id}">${p.name}${PRICES[p.id] ? " · " + PRICES[p.id] : ""}</option>`).join("")}</optgroup>`).join("");
+  const items = MENU.flatMap((g) => g.items);
+  const find = (name) => items.find((x) => x.name === name);
+  sel.innerHTML += MENU.map((g) => `<optgroup label="${esc(g.group)}">${g.items
+    .map((x) => `<option value="${esc(x.name)}">${esc(x.name)} · ${peso(x.price)}</option>`).join("")}</optgroup>`).join("");
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   date.min = iso(new Date());
   $("#bf-area").innerHTML = (SITE.areas || []).map((a, i) =>
     `<label class="chip"><input type="radio" name="area" value="${esc(a)}"${i ? "" : " checked"}><span>${esc(a)}</span></label>`).join("");
   const total = () => {
-    const p = PIERCINGS.find((x) => x.id === sel.value);
-    $("#bf-total").innerHTML = p ? `${esc(p.name)}: <b>${esc(PRICES[p.id] || "price on request")}</b>` : "";
+    const p = find(sel.value);
+    $("#bf-total").innerHTML = p ? `${esc(p.name)}: <b>${peso(p.price)}</b>` : "";
   };
   sel.addEventListener("change", total);
 
   // "Book this piercing" buttons elsewhere on the page (e.g. the atlas card)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-book]");
-    if (b) { e.preventDefault(); sel.value = b.dataset.book; total(); goTo($("#book")); }
+    if (!b) return;
+    e.preventDefault();
+    const p = items.find((x) => x.id === b.dataset.book || x.name === b.dataset.book);
+    if (p) sel.value = p.name;
+    total(); goTo($("#book"));
   });
 
   let msg = "";
@@ -137,13 +142,13 @@ function setupBooking() {
     e.preventDefault();
     form.classList.add("tried");
     if (!form.checkValidity()) { form.querySelector(":invalid")?.focus(); return; }
-    const f = new FormData(form), p = PIERCINGS.find((x) => x.id === f.get("piercing"));
+    const f = new FormData(form), p = find(f.get("piercing"));
     const when = new Date(f.get("date") + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
     msg = [
       `Hi ${SITE.name}! I'd like to book a piercing ✠`,
       `Name: ${f.get("name")}`,
       `Contact: ${f.get("contact")}`,
-      `Piercing: ${p.name}${PRICES[p.id] ? ` (${PRICES[p.id]})` : ""}`,
+      `Piercing: ${p.name} (${peso(p.price)})`,
       f.get("area") && `Area: ${f.get("area")}`,
       `Date: ${when}, ${f.get("time")}`,
       f.get("first") && "This is my first piercing.",
