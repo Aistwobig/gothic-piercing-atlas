@@ -257,3 +257,7 @@ fieldset.bf legend { margin-bottom: 8px; padding: 0; }
 }
 .book-this:hover { filter: brightness(1.15); transform: translateY(-1px); }
 @media (max-width: 760px) { .bf-grid { grid-template-columns: 1fr; gap: 0; } .bf-foot .btn { width: 100%; justify-content: center; } }
+
+/* PS1 mode for the 3D view: hard pixels, and the bust fades out at the bottom */
+.stage.ps1 canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.stage.half canvas { -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 97%); mask-image: linear-gradient(180deg, #000 74%, transparent 97%); }

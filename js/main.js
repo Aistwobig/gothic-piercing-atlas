@@ -11,7 +11,7 @@ const stage = $("#stage");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ------------------------------------------------------------------ renderer / scene / camera
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });      // no smoothing: PS1 had none
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -47,6 +47,8 @@ try { built = await loadSeika("models/seika.glb"); }
 catch (err) { console.warn("Could not load models/seika.glb, using the built-in model.", err); built = buildScene(); }
 const { root, spots, jewelry } = built;
 if (built.minDistance) controls.minDistance = built.minDistance;
+if (built.ps1) stage.classList.add("ps1");          // low-res render scaled up with hard pixels (see resize)
+if (built.halfBody) stage.classList.add("half");    // bust: fade out the bottom edge
 scene.add(root);
 // metal needs something to reflect, or it renders black: give ONLY the jewelry a studio reflection map
 const envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -59,7 +61,7 @@ for (const m of Object.values(jewelry).flat()) {
 // glowing rune ring on the pedestal
 const runeRing = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.012, 4, 64),
   new THREE.MeshBasicMaterial({ color: 0xff2a55, transparent: true, opacity: 0.75 }));
-runeRing.rotation.x = Math.PI / 2; runeRing.position.y = -1.42; scene.add(runeRing);
+runeRing.rotation.x = Math.PI / 2; runeRing.position.y = -1.42; runeRing.visible = !built.halfBody; scene.add(runeRing);
 
 // drifting embers
 const EMBERS = 260;
@@ -260,7 +262,12 @@ renderer.domElement.addEventListener("pointerup", (ev) => {
 // ------------------------------------------------------------------ resize + loop
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
-  renderer.setSize(w, h, false);
+  if (built.ps1) {                                   // PS1: draw at a third of the size, the browser blows it up with hard pixels
+    const k = built.ps1.pixel, rw = Math.max(1, Math.round(w / k)), rh = Math.max(1, Math.round(h / k));
+    renderer.setPixelRatio(1);
+    renderer.setSize(rw, rh, false);
+    built.ps1.setRes(rw, rh);
+  } else renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
 }
