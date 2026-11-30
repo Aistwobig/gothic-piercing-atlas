@@ -21,21 +21,25 @@
 <body>
   <div class="bg" aria-hidden="true"></div>
 
-  <header class="top">
+  <header class="top" id="top">
     <a class="brand" href="./" aria-label="pierce.w.seika, home">
       <span class="sigil" aria-hidden="true">✠</span>
       <span class="title">pierce.w.seika</span>
     </a>
     <p class="tagline">A gothic piercing atlas</p>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#stage">Atlas</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#book" class="cta">Book now</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#socials">Socials</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
+
+  <nav class="topnav" id="topnav" aria-label="Sections">
+    <a class="mini" href="#top" aria-label="Back to top"><span aria-hidden="true">✠</span> pierce.w.seika</a>
+    <div class="links">
+      <a href="#stage" data-spy="stage">Atlas</a>
+      <a href="#gallery" data-spy="gallery">Gallery</a>
+      <a href="#reviews" data-spy="reviews">Reviews</a>
+      <a href="#socials" data-spy="socials">Socials</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+    </div>
+    <a href="#book" class="cta" data-spy="book">Book now</a>
+  </nav>
 
   <main class="layout">
     <nav class="menu" id="menu" aria-label="Piercing types"></nav>

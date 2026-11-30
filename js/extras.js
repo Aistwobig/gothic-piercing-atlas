@@ -125,7 +125,7 @@ function setupBooking() {
   // "Book this piercing" buttons elsewhere on the page (e.g. the atlas card)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-book]");
-    if (b) { sel.value = b.dataset.book; total(); }
+    if (b) { e.preventDefault(); sel.value = b.dataset.book; total(); goTo($("#book")); }
   });
 
   let msg = "";
@@ -160,6 +160,53 @@ function setupBooking() {
   $("#bf-again").addEventListener("click", () => { form.reset(); form.classList.remove("tried"); total(); done.hidden = true; form.hidden = false; });
 }
 
+// ------------------------------------------------------------------ navigation: sticky state + highlight the current section
+function setupNav() {
+  const nav = $("#topnav"), links = [...nav.querySelectorAll("[data-spy]")];
+  const header = $("#top");
+  new IntersectionObserver(([e]) => nav.classList.toggle("stuck", !e.isIntersecting)).observe(header);
+
+  const sections = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));   // page order, not menu order
+  const mark = (id) => links.forEach((a) => {
+    const on = a.dataset.spy === id;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    if (on && a.parentElement.classList.contains("links")) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+  // the current section is the last one whose top has passed a line a third of the way down the screen
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = innerHeight / 3;
+    let cur = sections[0].id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) cur = s.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = sections.at(-1).id;   // bottom of page
+    mark(cur);
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+
+  // keep the URL clean (the atlas uses the #hash for the selected piercing) and close nothing else
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    const el = document.getElementById(a.getAttribute("href").slice(1));
+    if (!el) return;
+    e.preventDefault();
+    goTo(el);
+  });
+}
+// scroll so the section sits just under the sticky bar. offsetTop ignores the fade-in transform,
+// so the section doesn't end up hidden under the bar once its animation finishes.
+export function goTo(el) {
+  let y = 0;
+  for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+  const bar = $("#topnav").offsetHeight + 20;
+  scrollTo({ top: el.id === "top" ? 0 : Math.max(0, y - bar), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -172,4 +219,5 @@ renderGallery();
 renderReviews();
 renderContact();
 setupBooking();
+setupNav();
 reveal();
