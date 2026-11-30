@@ -116,3 +116,7 @@
 @keyframes flap { to { scale: 1 .55; } }
 .made { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .bat { display: none; } }
+
+/* hero title is the shop name */
+.hero-title { font-size: clamp(58px, 12vw, 180px); white-space: nowrap; }
+.hero-title i { font-style: normal; color: var(--blood); -webkit-text-fill-color: var(--blood); }
