@@ -95,3 +95,37 @@ html { scroll-behavior: smooth; }
 /* price row on the atlas card */
 .facts .price { border-color: rgba(255, 42, 85, .4); background: linear-gradient(90deg, rgba(255, 42, 85, .12), rgba(138, 77, 255, .06)); }
 .facts .price dd { color: #fff; }
+
+/* buttons */
+.center { text-align: center; margin: 22px 0 0; position: relative; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font-family: var(--caps); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(135deg, var(--wine), #b3123f); border: 1px solid rgba(255, 42, 85, .6);
+  box-shadow: 0 12px 28px -14px rgba(255, 42, 85, .9); transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 16px 32px -14px rgba(255, 42, 85, 1); }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--line); color: var(--bone); }
+.btn.ghost:hover { border-color: rgba(255, 42, 85, .6); background: rgba(255, 42, 85, .1); }
+.btn:focus-visible { outline: 2px solid var(--blood); outline-offset: 3px; }
+
+/* reviews */
+.review-summary { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; color: var(--ash); }
+.review-summary b { font-family: var(--caps); font-size: 30px; color: #fff; }
+.review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; position: relative; }
+.review {
+  position: relative; margin: 0; padding: 22px 22px 18px; border-radius: 18px 18px 6px 6px; background: rgba(255, 255, 255, .035);
+  border: 1px solid var(--line); opacity: 0; transform: translateY(16px); transition: opacity .6s var(--d), transform .6s var(--d), border-color .25s;
+}
+.extra.in .review { opacity: 1; transform: none; }
+.review:hover { border-color: rgba(255, 42, 85, .45); }
+.review::after { content: "❝"; position: absolute; top: 6px; right: 16px; font-size: 46px; color: rgba(255, 42, 85, .18); line-height: 1; }
+.review blockquote { margin: 10px 0 14px; font-size: 19px; font-style: italic; color: #eadbe3; }
+.review figcaption { display: flex; flex-direction: column; }
+.review figcaption b { font-family: var(--caps); font-size: 13px; letter-spacing: .14em; }
+.review figcaption small { color: var(--ash); font-size: 15px; }
+.review.sample { border-style: dashed; }
+.badge {
+  position: absolute; top: -10px; left: 18px; padding: 2px 10px; border-radius: 999px; font-family: var(--caps); font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase; background: var(--plum); border: 1px solid rgba(138, 77, 255, .6); color: #e8dcff;
+}

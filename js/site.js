@@ -34,6 +34,21 @@ export const PRICES = {
 };
 
 // ================================================================
+//  REVIEWS: paste real reviews from clients here (ask them first!).
+//  The 3 below are SAMPLES so you can see the layout: they show a "Sample" badge.
+//  Delete them (or set sample: false on real ones) before sharing the site.
+//  stars: 1–5
+// ================================================================
+export const REVIEWS = [
+  { sample: true, name: "Client name", piercing: "Helix", stars: 5,
+    text: "Write what the client said here: how the piercing went, how it healed, how they felt." },
+  { sample: true, name: "Client name", piercing: "Septum", stars: 5,
+    text: "A second real review goes here. Short and honest reviews read best." },
+  { sample: true, name: "Client name", piercing: "Lobe", stars: 4,
+    text: "A third real review goes here. Add as many as you like." },
+];
+
+// ================================================================
 //  GALLERY: put photos in the  images/gallery/  folder, then list them here.
 //  Square-ish photos look best. Until there are photos, empty frames are shown.
 //  { src: "images/gallery/helix.jpg", caption: "Double helix, healed" },

@@ -1,5 +1,5 @@
 // The sections under the 3D atlas. All the details come from site.js.
-import { SITE, GALLERY } from "./site.js";
+import { SITE, GALLERY, REVIEWS } from "./site.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -67,6 +67,30 @@ function renderGallery() {
   box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); });
 }
 
+// ------------------------------------------------------------------ reviews
+const star = (on) => `<svg class="thorn ${on ? "on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.2 9.8 22 12 14.2 14.2 12 22 9.8 14.2 2 12 9.8 9.8Z"/></svg>`;
+export const dmLink = () => (SITE.instagram ? `https://ig.me/m/${SITE.instagram}` : SITE.email ? `mailto:${SITE.email}` : "#book");
+
+function renderReviews() {
+  const real = REVIEWS.filter((r) => !r.sample);
+  const sum = $("#review-summary");
+  if (real.length) {
+    const avg = real.reduce((a, r) => a + r.stars, 0) / real.length;
+    sum.innerHTML = `<b>${avg.toFixed(1)}</b><span class="pain">${Array.from({ length: 5 }, (_, i) => star(i < Math.round(avg))).join("")}</span>
+      <small>from ${real.length} review${real.length > 1 ? "s" : ""}</small>`;
+  } else {
+    sum.innerHTML = `<small>No reviews yet. Be the first to leave one!</small>`;
+  }
+  $("#review-list").innerHTML = REVIEWS.map((r, i) => `
+    <figure class="review${r.sample ? " sample" : ""}" style="--d:${i * 90}ms">
+      ${r.sample ? `<span class="badge">Sample</span>` : ""}
+      <span class="pain" aria-label="${r.stars} out of 5">${Array.from({ length: 5 }, (_, k) => star(k < r.stars)).join("")}</span>
+      <blockquote>“${esc(r.text)}”</blockquote>
+      <figcaption><b>${esc(r.name)}</b><small>${esc(r.piercing || "")}</small></figcaption>
+    </figure>`).join("");
+  $("#review-cta").href = dmLink();
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -76,4 +100,5 @@ function reveal() {
 
 renderSocials();
 renderGallery();
+renderReviews();
 reveal();
