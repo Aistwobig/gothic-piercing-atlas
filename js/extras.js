@@ -33,7 +33,7 @@ function renderSocials() {
   const big = SOCIALS.map((s) => ({ ic: s.key, label: s.label, url: s.url(SITE[s.key]), handle: s.show(SITE[s.key]) }));
   if (SITE.piercer) big.push({ ic: "instagram", label: "The piercer", url: `https://instagram.com/${SITE.piercer}`, handle: `@${SITE.piercer}` });
   list.innerHTML = big.map((s, i) => `
-    <a class="social" href="${esc(s.url)}" target="_blank" rel="noopener" style="--r:${i % 2 ? 4 : -5}deg">
+    <a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">
       <span class="s-ico">${icon(s.ic)}</span><b>${esc(s.label)}</b><small>${esc(s.handle)}</small>
     </a>`).join("");
   $("#foot-socials").innerHTML = SOCIALS.map((s) =>
@@ -238,12 +238,6 @@ export function goTo(el) {
 
 // ------------------------------------------------------------------ hero sparkles drift a little with the mouse
 function setupHero() {
-  const sp = $(".sparkles");
-  if (!sp || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  addEventListener("pointermove", (e) => {
-    sp.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
-    sp.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
-  }, { passive: true });
   $(".hero-note")?.addEventListener("click", (e) => { e.preventDefault(); goTo($("#stage")); });
   $(".btn-chunky")?.addEventListener("click", (e) => { e.preventDefault(); goTo($("#book")); });
 }

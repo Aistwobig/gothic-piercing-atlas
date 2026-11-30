@@ -38,13 +38,10 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="sparkles" aria-hidden="true"><i style="--x:8%;--y:18%;--s:1.4;--d:0s">✦</i><i style="--x:18%;--y:62%;--s:0.9;--d:1.2s">✠</i><i style="--x:28%;--y:30%;--s:0.7;--d:2.1s">✦</i><i style="--x:83%;--y:22%;--s:1.6;--d:0.6s">✦</i><i style="--x:91%;--y:58%;--s:1;--d:1.8s">✠</i><i style="--x:72%;--y:75%;--s:0.8;--d:2.6s">✦</i><i style="--x:12%;--y:82%;--s:1.1;--d:0.9s">✦</i><i style="--x:60%;--y:12%;--s:0.8;--d:1.5s">✦</i><i style="--x:40%;--y:86%;--s:0.7;--d:2.4s">✦</i><i style="--x:96%;--y:88%;--s:1.2;--d:0.3s">✦</i><i style="--x:4%;--y:45%;--s:0.8;--d:2.9s">✦</i><i style="--x:52%;--y:92%;--s:1;--d:1.1s">✠</i></div>
     <h1 class="hero-title"><span class="l1">pierce<i>.</i>w<i>.</i>seika</span></h1>
     <p class="hero-sub">Gothic piercings in San Fernando, Angeles City &amp; Mexico, Pampanga.</p>
     <a class="btn-chunky" href="#book">Book your piercing</a>
-    <a class="hero-note" href="#stage">meet her, she has 18 piercings
-      <svg viewBox="0 0 40 60" aria-hidden="true"><path d="M20 4c-6 10 8 16 0 28s-2 18 0 24M12 46l8 10 8-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+    <a class="hero-note" href="#stage">See all 18 piercings on the 3D model</a>
   </header>
 
   <main class="layout">
@@ -53,24 +50,8 @@
 
     <section class="stage" id="stage" aria-label="3D model, drag to rotate">
       <svg class="arch" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="rose" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#ff2a55" stop-opacity=".35"/><stop offset=".6" stop-color="#6b1fa8" stop-opacity=".18"/>
-            <stop offset="1" stop-color="#6b1fa8" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
         <path d="M30 600 V230 Q30 70 200 18 Q370 70 370 230 V600" fill="none" stroke="currentColor" stroke-width="1.4"/>
         <path d="M48 600 V236 Q48 92 200 42 Q352 92 352 236 V600" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>
-        <g class="rosewin" transform="translate(200 150)">
-          <circle r="64" fill="url(#rose)"/>
-          <circle r="58" fill="none" stroke="currentColor" stroke-width="1"/>
-          <circle r="20" fill="none" stroke="currentColor" stroke-width="1"/>
-          <g stroke="currentColor" stroke-width=".8" fill="none">
-            <path d="M0-58V58M-58 0H58M-41-41 41 41M41-41-41 41"/>
-            <circle cy="-39" r="17"/><circle cy="39" r="17"/><circle cx="-39" r="17"/><circle cx="39" r="17"/>
-            <circle cx="-27.6" cy="-27.6" r="13"/><circle cx="27.6" cy="27.6" r="13"/><circle cx="27.6" cy="-27.6" r="13"/><circle cx="-27.6" cy="27.6" r="13"/>
-          </g>
-        </g>
       </svg>
 
       <div class="toolbar" role="toolbar" aria-label="View controls">
@@ -153,7 +134,7 @@
         <small class="err tick-err">Please confirm you're 18+, or that a parent/guardian will be there.</small>
         <div class="bf-foot">
           <p class="bf-total" id="bf-total"></p>
-          <button type="submit" class="btn">✠ Send booking request</button>
+          <button type="submit" class="btn">Send booking request</button>
         </div>
       </form>
       <div class="bf-done" id="bf-done" hidden>
@@ -180,21 +161,11 @@
 
     <!-- ============================== SOCIALS ============================== -->
     <section class="extra" id="socials" aria-labelledby="socials-h">
-      <h2 id="socials-h" class="sr-only">Socials</h2>
-      <div class="arch-ribbon" aria-hidden="true">
-        <svg viewBox="0 0 900 190">
-          <path id="arch-path" d="M30 170 Q450 -40 870 170" fill="none"/>
-          <path class="rb-edge" d="M30 170 Q450 -40 870 170"/>
-          <path class="rb-band" d="M30 170 Q450 -40 870 170"/>
-          <text dy="7"><textPath href="#arch-path" startOffset="50%" text-anchor="middle">✠ Follow the dark ✠</textPath></text>
-        </svg>
+      <div class="sec-head">
+        <h2 id="socials-h">Follow along</h2>
       </div>
       <p class="socials-sub">Fresh piercings, healed results and new jewelry, posted first on socials.</p>
       <div class="social-list" id="social-list"></div>
-      <p class="follow-note" aria-hidden="true">
-        <svg viewBox="0 0 120 70"><path d="M8 62c30 6 70 0 84-22S96 10 104 4M96 10l8-7 3 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>it's free to follow</span>
-      </p>
     </section>
 
     <!-- ============================== CONTACT ============================== -->
@@ -214,9 +185,7 @@
     <div class="foot-socials" id="foot-socials"></div>
     <p>Pain and healing times are typical ranges and differ for everyone. Always visit a licensed, reputable piercer.</p>
     <div class="wordmark" aria-hidden="true">
-      <svg class="bat" viewBox="0 0 64 32"><path d="M32 12c2-4 5-5 5-5s0 4-2 6c5-2 10-8 10-8s1 7 5 9c3-3 9-3 14 0-6 1-10 5-12 9-3-3-8-3-11 0-1-3-4-5-7-5s-6 2-7 5c-3-3-8-3-11 0-2-4-6-8-12-9 5-3 11-3 14 0 4-2 5-9 5-9s5 6 10 8c-2-2-2-6-2-6s3 1 5 5z"/></svg>
       <span class="wm">pierce<i>.</i>w<i>.</i>seika</span>
-      <span class="wm-shadow">pierce<i>.</i>w<i>.</i>seika</span>
     </div>
     <p class="made">© <span id="year"></span> pierce.w.seika · made with love, in the dark ♡</p>
   </footer>
