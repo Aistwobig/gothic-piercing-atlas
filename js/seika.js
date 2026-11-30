@@ -154,25 +154,48 @@ export async function loadSeika(url) {
   const faceView = (p, d = 1.25, sd = 0) => ({ focus: p, dir: V(sd, 0.05, 1).normalize(), dist: d * H });
   const put = (id, h, view) => { spots[id] = view(h.p); return h; };
 
-  // ear
-  let h = put("lobe", earAt(0.55, 0.06), earView); gem("lobe", lift(h, 0.006), 0.013, 0x7a1fa2);
-  h = put("upper-lobe", earAt(0.45, 0.2), earView); ball("upper-lobe", lift(h, 0.006), 0.01);
-  h = put("helix", earAt(0.1, 0.84), earView);
-  ring("helix", h.p.clone().addScaledVector(V(0, 0.5, -0.85).normalize(), 0.012 * K), V(0, 0.85, 0.5), 0.026, 0.006);
-  h = put("forward-helix", earAt(0.85, 0.9), earView);
-  ball("forward-helix", lift(h, 0.006), 0.008); ball("forward-helix", lift(earAt(0.88, 0.81), 0.006), 0.007);
-  ball("forward-helix", lift(earAt(0.9, 0.72), 0.006), 0.006);
-  const ia = lift(earAt(0.75, 0.97), 0.025), ib = lift(earAt(0.08, 0.72), 0.025);
+  // ear: positions follow a standard ear-piercing chart (her left ear seen from the side, face to the front).
+  // u: 0 = back rim .. 1 = front by the face;  w: 0 = bottom of the lobe .. 1 = top of the rim
+  const EW = ear.z1 - ear.z0;                                 // ear width, for hoop sizes
+  // a ring of radius R (ear widths) whose rim passes through the hole. Hoops on the rim are turned a little towards
+  // the viewer (an x part in the axis), like on a piercing chart, so they read as rings instead of thin slivers.
+  const hoop = (id, at, axis, R, shift, t = 0.0055) => {
+    const m = add(id, new THREE.Mesh(new THREE.TorusGeometry(R * EW, t * K, 4, 14), metal()));
+    m.position.copy(lift(at, 0.004)).addScaledVector(shift.clone().normalize(), R * EW);
+    m.quaternion.setFromUnitVectors(V(0, 0, 1), axis.clone().normalize());
+    return m;
+  };
+  const down = V(0, -1, 0), back = V(0, 0, -1);
+
+  // lobe: a hoop through the lower lobe; upper lobe: a small gem stud above it
+  let h = put("lobe", earAt(0.62, 0.12), earView); hoop("lobe", h, V(0.25, 0, 1), 0.16, down);
+  h = put("upper-lobe", earAt(0.42, 0.27), earView); gem("upper-lobe", lift(h, 0.005), 0.011, 0x7a1fa2);
+  // helix: two hoops hugging the upper back rim
+  h = put("helix", earAt(0.14, 0.8), earView);
+  hoop("helix", h, V(0.8, 0.95, 0.3), 0.14, back); hoop("helix", earAt(0.1, 0.68), V(0.8, 1, 0.15), 0.13, back);
+  // forward helix: a little triangle of three studs at the front of the top rim
+  h = put("forward-helix", earAt(0.85, 0.84), earView);
+  ball("forward-helix", lift(h, 0.005), 0.0075);
+  ball("forward-helix", lift(earAt(0.88, 0.8), 0.005), 0.0075);
+  ball("forward-helix", lift(earAt(0.82, 0.79), 0.005), 0.0075);
+  // industrial: one long bar from the front of the top rim to the back of it
+  const ia = lift(earAt(0.78, 0.92), 0.012).add(V(0.02 * K, 0, 0)), ib = lift(earAt(0.12, 0.86), 0.012).add(V(0.02 * K, 0, 0));
   bar("industrial", ia, ib, 0.005, 0.011); spots.industrial = earView(ia.clone().add(ib).multiplyScalar(0.5));
-  h = put("rook", earAt(0.55, 0.72), earView);
-  bar("rook", lift(earAt(0.5, 0.78), 0.012), lift(earAt(0.58, 0.65), 0.012), 0.0045, 0.009);
-  h = put("daith", earAt(0.78, 0.55), earView); ring("daith", lift(h, 0.012).add(V(0, -0.007 * K, 0)), earOut, 0.013, 0.005);
-  h = put("conch", earAt(0.55, 0.45), earView); gem("conch", lift(h, 0.006), 0.013, 0xb3123f);
-  h = put("snug", earAt(0.28, 0.55), earView);
-  bar("snug", lift(earAt(0.25, 0.62), 0.01), lift(earAt(0.3, 0.48), 0.01), 0.0045, 0.009);
-  h = put("tragus", earAt(0.97, 0.38), earView); ball("tragus", lift(h, 0.004), 0.01);
-  h = put("anti-tragus", earAt(0.45, 0.28), earView); ball("anti-tragus", lift(h, 0.004), 0.01);
-  h = put("orbital", earAt(0.03, 0.4), earView); ring("orbital", h.p.clone().add(V(0, 0, -0.01 * K)), V(0, 1, 0), 0.026, 0.0055);
+  // rook: small hoop hanging from the upper inner fold, behind the forward helix
+  h = put("rook", earAt(0.76, 0.74), earView); hoop("rook", h, V(0.35, 0, 1), 0.08, down);
+  // flat area / snug: a short bar on the inner ridge towards the back
+  h = put("snug", earAt(0.32, 0.6), earView);
+  bar("snug", lift(earAt(0.3, 0.67), 0.01), lift(earAt(0.34, 0.53), 0.01), 0.0045, 0.009);
+  // daith: hoop through the inner fold just above the ear canal
+  h = put("daith", earAt(0.76, 0.6), earView); hoop("daith", h, V(1, 0, 0.15), 0.12, V(0.2, -1, -0.5));
+  // tragus: stud on the little flap in front of the ear canal
+  h = put("tragus", earAt(0.93, 0.47), earView); ball("tragus", lift(h, 0.004), 0.011);
+  // conch: hoop through the middle of the bowl, wrapping round the back rim
+  h = put("conch", earAt(0.42, 0.5), earView); hoop("conch", h, V(0.9, 1, 0), 0.24, back, 0.006);
+  // anti-tragus: small hoop on the bump above the lobe, opposite the tragus
+  h = put("anti-tragus", earAt(0.64, 0.41), earView); hoop("anti-tragus", h, V(0.6, 0, 1), 0.07, V(0, -1, -0.4));
+  // orbital: hoop through two holes on the lower back rim
+  h = put("orbital", earAt(0.04, 0.42), earView); hoop("orbital", h, V(0.8, 1, 0.1), 0.12, back);
 
   // face
   const tip = nose.p;
