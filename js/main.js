@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { CATEGORIES, PIERCINGS } from "./data.js";
 import { buildScene } from "./model.js";
+import { loadSeika } from "./seika.js";
 import { PRICES } from "./site.js";
 
 const $ = (s) => document.querySelector(s);
@@ -40,7 +41,12 @@ const rimR = new THREE.DirectionalLight(0xff2a55, 1.8); rimR.position.set(-4, 2,
 const rimV = new THREE.DirectionalLight(0x8a4dff, 1.1); rimV.position.set(4, 1, -4); scene.add(rimV);
 const candle = new THREE.PointLight(0xff7a3c, 6, 6, 2); candle.position.set(0, -1.1, 1.3); scene.add(candle);
 
-const { root, spots, jewelry } = buildScene();
+// her VRoid model; if it can't load (e.g. opened without a server), fall back to the built-in model
+let built;
+try { built = await loadSeika("models/seika.glb"); }
+catch (err) { console.warn("Could not load models/seika.glb, using the built-in model.", err); built = buildScene(); }
+const { root, spots, jewelry } = built;
+if (built.minDistance) controls.minDistance = built.minDistance;
 scene.add(root);
 // metal needs something to reflect, or it renders black: give ONLY the jewelry a studio reflection map
 const envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
@@ -203,7 +209,7 @@ controls.addEventListener("start", () => { flight = null; endIntro(); });
 
 // ------------------------------------------------------------------ scroll intro: starts on a close-up of her eye and
 // pulls back to the full view as the 3D stage scrolls up into the screen (stops as soon as the visitor takes over)
-const EYE = { pos: new THREE.Vector3(0.08, 1.6, 1.75), target: new THREE.Vector3(0.02, 1.5, 0.3) };
+const EYE = built.eyeView || { pos: new THREE.Vector3(0.08, 1.6, 1.75), target: new THREE.Vector3(0.02, 1.5, 0.3) };
 let intro = !reduceMotion, introSpin = controls.autoRotate;
 function endIntro() {
   if (!intro) return;
