@@ -179,7 +179,7 @@ function setupNav() {
   const update = () => {
     ticking = false;
     const line = innerHeight / 3;
-    let cur = sections[0].id;
+    let cur = null;
     for (const s of sections) if (s.getBoundingClientRect().top <= line) cur = s.id;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = sections.at(-1).id;   // bottom of page
     mark(cur);
@@ -207,6 +207,18 @@ export function goTo(el) {
   scrollTo({ top: el.id === "top" ? 0 : Math.max(0, y - bar), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
+// ------------------------------------------------------------------ hero sparkles drift a little with the mouse
+function setupHero() {
+  const sp = $(".sparkles");
+  if (!sp || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  addEventListener("pointermove", (e) => {
+    sp.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+    sp.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+  }, { passive: true });
+  $(".hero-note")?.addEventListener("click", (e) => { e.preventDefault(); goTo($("#stage")); });
+  $(".btn-chunky")?.addEventListener("click", (e) => { e.preventDefault(); goTo($("#book")); });
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -220,4 +232,5 @@ renderReviews();
 renderContact();
 setupBooking();
 setupNav();
+setupHero();
 reveal();
