@@ -96,20 +96,28 @@
 
     <!-- ============================== PRICES ============================== -->
     <section class="extra" id="prices" aria-labelledby="prices-h">
-      <div class="sec-head">
-        <h2 id="prices-h">Price list</h2>
-        <p>Tap any piercing to book it.</p>
+      <div class="split">
+        <div class="sec-head">
+          <h2 id="prices-h">Price list</h2>
+          <p>Tap any piercing to book it.</p>
+          <p class="menu-note" id="menu-note"></p>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
       </div>
-      <div class="menu-grid" id="menu-grid"></div>
-      <p class="menu-note" id="menu-note"></p>
     </section>
 
     <!-- ============================== BOOKING ============================== -->
     <section class="extra" id="book" aria-labelledby="book-h">
+      <div class="split">
       <div class="sec-head">
         <h2 id="book-h">Book an appointment</h2>
-        <p>Fill this in and press send. Your request is copied and Instagram opens, so you can paste it to us in a DM.</p>
+        <ol class="steps">
+          <li>Fill in the form and press send.</li>
+          <li>Your request is copied and Instagram opens. Paste it in the DM.</li>
+          <li>We reply to confirm your slot.</li>
+        </ol>
       </div>
+      <div>
       <form class="book-form" id="book-form" novalidate>
         <div class="bf-grid">
           <label class="bf"><span>Your name <span class="req">*</span></span>
@@ -157,6 +165,8 @@
           <button type="button" class="btn ghost" id="bf-again">New request</button>
         </p>
       </div>
+      </div>
+      </div>
     </section>
 
     <!-- ============================== REVIEWS ============================== -->
@@ -166,16 +176,18 @@
         <div class="review-summary" id="review-summary"></div>
       </div>
       <div class="review-list" id="review-list"></div>
-      <p class="center"><a class="btn ghost" id="review-cta" href="#" target="_blank" rel="noopener">✎ Leave a review</a></p>
+      <p class="left"><a class="btn ghost" id="review-cta" href="#" target="_blank" rel="noopener">✎ Leave a review</a></p>
     </section>
 
     <!-- ============================== SOCIALS ============================== -->
     <section class="extra" id="socials" aria-labelledby="socials-h">
-      <div class="sec-head">
-        <h2 id="socials-h">Follow along</h2>
+      <div class="split narrow">
+        <div class="sec-head">
+          <h2 id="socials-h">Follow along</h2>
+          <p>Fresh piercings, healed results and new jewelry, posted first on socials.</p>
+        </div>
+        <div class="social-list" id="social-list"></div>
       </div>
-      <p class="socials-sub">Fresh piercings, healed results and new jewelry, posted first on socials.</p>
-      <div class="social-list" id="social-list"></div>
     </section>
 
     <!-- ============================== CONTACT ============================== -->

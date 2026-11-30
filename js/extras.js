@@ -55,7 +55,10 @@ function renderGallery() {
         <img src="${esc(g.src)}" alt="${esc(g.caption || "Piercing by " + SITE.name)}" loading="lazy">
       </button>
       ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
-    </figure>`).join("");
+    </figure>`).join("")
+    + (SITE.instagram ? `
+    <a class="g-more" href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">
+      <span>More on Instagram</span><small>@${esc(SITE.instagram)}</small></a>` : "");
   const box = $("#lightbox"), img = box.querySelector("img"), cap = box.querySelector("p");
   let at = 0;
   const show = (i) => {
