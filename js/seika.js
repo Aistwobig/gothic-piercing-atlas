@@ -161,8 +161,11 @@ export async function loadSeika(url) {
   // the viewer (an x part in the axis), like on a piercing chart, so they read as rings instead of thin slivers.
   const hoop = (id, at, axis, R, shift, t = 0.0055) => {
     const m = add(id, new THREE.Mesh(new THREE.TorusGeometry(R * EW, t * K, 4, 14), metal()));
-    m.position.copy(lift(at, 0.004)).addScaledVector(shift.clone().normalize(), R * EW);
-    m.quaternion.setFromUnitVectors(V(0, 0, 1), axis.clone().normalize());
+    const ax = axis.clone().normalize();
+    // move the centre within the ring's own plane, so the ring always runs through the hole (never floats off it)
+    const inPlane = shift.clone().addScaledVector(ax, -shift.dot(ax)).normalize();
+    m.position.copy(lift(at, 0.004)).addScaledVector(inPlane, R * EW);
+    m.quaternion.setFromUnitVectors(V(0, 0, 1), ax);
     return m;
   };
   const down = V(0, -1, 0), back = V(0, 0, -1);
@@ -171,15 +174,15 @@ export async function loadSeika(url) {
   let h = put("lobe", earAt(0.62, 0.12), earView); hoop("lobe", h, V(0.25, 0, 1), 0.16, down);
   h = put("upper-lobe", earAt(0.42, 0.27), earView); gem("upper-lobe", lift(h, 0.005), 0.011, 0x7a1fa2);
   // helix: two hoops hugging the upper back rim
-  h = put("helix", earAt(0.14, 0.8), earView);
-  hoop("helix", h, V(0.8, 0.95, 0.3), 0.14, back); hoop("helix", earAt(0.1, 0.68), V(0.8, 1, 0.15), 0.13, back);
+  h = put("helix", earAt(0.16, 0.8), earView);
+  hoop("helix", h, V(0.8, 0.95, 0.3), 0.1, back); hoop("helix", earAt(0.14, 0.68), V(0.8, 1, 0.15), 0.1, back);
   // forward helix: a little triangle of three studs at the front of the top rim
   h = put("forward-helix", earAt(0.85, 0.84), earView);
   ball("forward-helix", lift(h, 0.005), 0.0075);
   ball("forward-helix", lift(earAt(0.88, 0.8), 0.005), 0.0075);
   ball("forward-helix", lift(earAt(0.82, 0.79), 0.005), 0.0075);
   // industrial: one long bar from the front of the top rim to the back of it
-  const ia = lift(earAt(0.78, 0.92), 0.012).add(V(0.02 * K, 0, 0)), ib = lift(earAt(0.12, 0.86), 0.012).add(V(0.02 * K, 0, 0));
+  const ia = lift(earAt(0.78, 0.92), 0.012).add(V(0.02 * K, 0, 0)), ib = lift(earAt(0.22, 0.86), 0.012).add(V(0.02 * K, 0, 0));
   bar("industrial", ia, ib, 0.005, 0.011); spots.industrial = earView(ia.clone().add(ib).multiplyScalar(0.5));
   // rook: small hoop hanging from the upper inner fold, behind the forward helix
   h = put("rook", earAt(0.76, 0.74), earView); hoop("rook", h, V(0.35, 0, 1), 0.08, down);
@@ -195,7 +198,7 @@ export async function loadSeika(url) {
   // anti-tragus: small hoop on the bump above the lobe, opposite the tragus
   h = put("anti-tragus", earAt(0.64, 0.41), earView); hoop("anti-tragus", h, V(0.6, 0, 1), 0.07, V(0, -1, -0.4));
   // orbital: hoop through two holes on the lower back rim
-  h = put("orbital", earAt(0.04, 0.42), earView); hoop("orbital", h, V(0.8, 1, 0.1), 0.12, back);
+  h = put("orbital", earAt(0.1, 0.42), earView); hoop("orbital", h, V(0.8, 1, 0.1), 0.1, back);
 
   // face
   const tip = nose.p;
