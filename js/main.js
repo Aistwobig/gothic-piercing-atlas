@@ -152,6 +152,7 @@ function select(id, { fly = true } = {}) {
   const p = byId[id];
   if (!p) return;
   current = p;
+  if (intro) { intro = false; introSpin = false; }
   menu.querySelectorAll("button[data-id]").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelector(`button[data-id="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
   renderInfo(p);
@@ -167,6 +168,7 @@ function select(id, { fly = true } = {}) {
 }
 
 function goHome() {
+  intro = false;
   current = null;
   menu.querySelectorAll("button.active").forEach((b) => b.classList.remove("active"));
   renderInfo(null);
@@ -190,14 +192,32 @@ function setAutoRotate(on) {
   controls.autoRotate = on;
   btnSpin.setAttribute("aria-pressed", String(on));
 }
-btnSpin.addEventListener("click", () => setAutoRotate(!controls.autoRotate));
+btnSpin.addEventListener("click", () => { const on = intro ? !introSpin : !controls.autoRotate; intro = false; setAutoRotate(on); });
 $("#btn-home").addEventListener("click", goHome);
 btnAll.addEventListener("click", () => {
   showAll = !showAll;
   btnAll.setAttribute("aria-pressed", String(showAll));
   applyJewelryVisibility();
 });
-controls.addEventListener("start", () => { flight = null; });
+controls.addEventListener("start", () => { flight = null; endIntro(); });
+
+// ------------------------------------------------------------------ scroll intro: starts on a close-up of her eye and
+// pulls back to the full view as the 3D stage scrolls up into the screen (stops as soon as the visitor takes over)
+const EYE = { pos: new THREE.Vector3(0.08, 1.6, 1.75), target: new THREE.Vector3(0.02, 1.5, 0.3) };
+let intro = !reduceMotion, introSpin = controls.autoRotate;
+function endIntro() {
+  if (!intro) return;
+  intro = false;
+  setAutoRotate(introSpin);
+}
+function introStep() {
+  const r = stage.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
+  const e = ease(p);
+  camera.position.lerpVectors(EYE.pos, HOME.pos, e);
+  controls.target.lerpVectors(EYE.target, HOME.target, e);
+  if (p >= 1) endIntro();
+}
 
 // ------------------------------------------------------------------ hover + click on jewelry in 3D
 const raycaster = new THREE.Raycaster();
@@ -249,6 +269,9 @@ function tick() {
     camera.position.lerpVectors(flight.fromP, flight.toP, e);
     controls.target.lerpVectors(flight.fromT, flight.toT, e);
     if (k >= 1) flight = null;
+  } else if (intro) {
+    controls.autoRotate = false;
+    introStep();
   }
   controls.update();
 
