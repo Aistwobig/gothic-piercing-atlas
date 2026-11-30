@@ -206,14 +206,6 @@ export async function loadSeika(url) {
   // rook: curved barbell on the upper inner fold, bulging towards the front
   h = put("rook", earAt(0.68, 0.74), earView);
   curved("rook", lift(earAt(0.66, 0.77), 0.01), lift(earAt(0.69, 0.7), 0.01), V(0, 0, 1));
-  // flat: a crown of five crystals on the flat upper part of the ear
-  h = put("flat", earAt(0.4, 0.82), earView);
-  for (let i = -2; i <= 2; i++) {
-    const g = earAt(0.4 - i * 0.042, 0.82 + 0.012 * (2 - Math.abs(i)));
-    const m = gem("flat", lift(g, 0.006), 0.009, crystal);
-    m.scale.set(0.55, 1.5, 0.55);                              // marquise (long, pointed) shape
-    m.lookAt(g.p.clone().add(g.n)); m.rotateZ(-i * 0.22); m.rotateX(Math.PI / 2);
-  }
   // helix: two hoops hugging the upper back rim
   h = put("helix", earAt(0.19, 0.85), earView);
   hoop("helix", h, V(0.55, 0.75, 0.35), 0.1, V(0.2, 0.3, -1));

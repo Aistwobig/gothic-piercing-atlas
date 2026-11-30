@@ -363,7 +363,6 @@ export function buildScene() {
   const ia = out(E(0.04, 0.215, 0.05), 0.03), ib = out(E(0.052, 0.12, -0.185), 0.03);
   bar("industrial", ia, ib, 0.0055, 0.012); spots.industrial = earView(ia.clone().add(ib).multiplyScalar(0.5));
   p = E(0.06, -0.01, -0.035); gem("conch", out(p, 0.004), 0.015, 0xb3123f); spots.conch = earView(p);
-  p = E(0.056, 0.12, -0.1); gem("flat", out(p, 0.004), 0.013, 0xe8e0ff); spots.flat = earView(p);
   p = E(0.07, 0.115, -0.065);
   bar("rook", out(E(0.068, 0.145, -0.05), 0.012), out(E(0.07, 0.085, -0.08), 0.012), 0.005, 0.01); spots.rook = earView(p);
   p = E(0.05, 0.045, 0.03); ring("daith", out(p, 0.02).add(V(0, -0.018, 0)), earOut, 0.026, 0.0065); spots.daith = earView(p);
