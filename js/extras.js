@@ -109,6 +109,18 @@ function renderContact() {
     <div class="c-item">${icon(r.ic)}<div><small>${r.t}</small><p>${r.v}</p>${r.sub ? `<em>${r.sub}</em>` : ""}</div></div>`).join("");
 }
 
+// ------------------------------------------------------------------ price list
+function renderMenu() {
+  $("#menu-grid").innerHTML = MENU.map((g) => `
+    <div class="menu-col">
+      <h3>${esc(g.group)}</h3>
+      <ul>${g.items.map((x) => `
+        <li><button type="button" data-book="${esc(x.name)}"><span>${esc(x.name)}</span><i></i><b>${peso(x.price)}</b></button></li>`).join("")}
+      </ul>
+    </div>`).join("");
+  $("#menu-note").textContent = SITE.locationNote || "";
+}
+
 // ------------------------------------------------------------------ booking
 function setupBooking() {
   const form = $("#book-form"), sel = $("#bf-piercing"), date = $("#bf-date"), done = $("#bf-done");
@@ -265,6 +277,7 @@ drips();
 renderSocials();
 renderGallery();
 renderReviews();
+renderMenu();
 renderContact();
 setupBooking();
 setupNav();

@@ -49,6 +49,7 @@ html { scroll-behavior: smooth; }
 }
 .extra + .extra { padding-top: 110px; }            /* room for the drips coming from the band above */
 #gallery { --band: #1c0b25; }
+#prices  { --band: #0e0712; }
 #book    { --band: #3d0919; background: radial-gradient(120% 90% at 50% 0%, #5a0d26, var(--band) 70%); }
 #reviews { --band: #0b0610; }
 #socials { --band: #22102c; }
@@ -261,3 +262,17 @@ fieldset.bf legend { margin-bottom: 8px; padding: 0; }
 /* PS1 mode for the 3D view: hard pixels, and the bust fades out at the bottom */
 .stage.ps1 canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .stage.half canvas { -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 97%); mask-image: linear-gradient(180deg, #000 74%, transparent 97%); }
+
+/* ---------------------------------------------------------------- price list */
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.menu-col { background: rgba(255, 255, 255, .03); border: 1px solid rgba(179, 18, 63, .35); border-radius: 18px; padding: 22px 20px 16px; position: relative; }
+.menu-col::before { content: "✠"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--band); padding: 0 10px; color: var(--blood); }
+.menu-col h3 { margin: 0 0 12px; text-align: center; font-family: var(--black); font-weight: 400; font-size: 28px; color: #fff; }
+.menu-col ul { list-style: none; margin: 0; padding: 0; }
+.menu-col button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: baseline; gap: 8px; padding: 7px 8px; border-radius: 8px; cursor: pointer; color: #eadde6; transition: background .2s, color .2s; }
+.menu-col button i { flex: 1; border-bottom: 2px dotted rgba(234, 221, 230, .25); transform: translateY(-4px); }
+.menu-col button b { color: #ff5c8a; font-weight: 700; font-variant-numeric: tabular-nums; }
+.menu-col button:hover, .menu-col button:focus-visible { background: rgba(179, 18, 63, .22); color: #fff; }
+.menu-col button:focus-visible { outline: 2px solid var(--blood); outline-offset: 2px; }
+.menu-note { text-align: center; margin-top: 22px; color: #cdb8c6; font-size: 14px; }
+@media (max-width: 900px) { .menu-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
