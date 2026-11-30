@@ -219,6 +219,33 @@ function setupHero() {
   $(".btn-chunky")?.addEventListener("click", (e) => { e.preventDefault(); goTo($("#book")); });
 }
 
+// ------------------------------------------------------------------ dripping band edges
+// Each band gets an SVG along its bottom edge: a wavy rim with drips of different lengths, some oozing, some dropping.
+function drips() {
+  document.querySelectorAll(".extra").forEach((sec, n) => {
+    let seed = 7 + n * 101;
+    const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
+    const W = 1440, B = 14;
+    let d = `M0 0H${W}V${B}`, x = W, extra = "";
+    while (x > 40) {
+      x -= rnd(30, 120);
+      d += `L${x.toFixed(1)} ${(B + rnd(-4, 4)).toFixed(1)}`;
+      if (rnd(0, 1) < 0.6 && x > 50) {
+        const w = rnd(12, 30), len = rnd(16, 74), mid = x - w / 2;
+        const tongue = `M${x.toFixed(1)} ${B - 2}C${x.toFixed(1)} ${(B + len * .55).toFixed(1)} ${(x - w * .05).toFixed(1)} ${(B + len).toFixed(1)} ${mid.toFixed(1)} ${(B + len).toFixed(1)}`
+          + `C${(x - w * .95).toFixed(1)} ${(B + len).toFixed(1)} ${(x - w).toFixed(1)} ${(B + len * .55).toFixed(1)} ${(x - w).toFixed(1)} ${B - 2}Z`;
+        const t = rnd(4, 9).toFixed(1), dl = rnd(0, 5).toFixed(1);
+        extra += `<path class="ooze" style="--t:${t}s;--dl:${dl}s" d="${tongue}"/>`;
+        if (len > 50 && rnd(0, 1) < 0.5) extra += `<circle style="--t:${t}s;--dl:${dl}s" cx="${mid.toFixed(1)}" cy="${(B + len + 9).toFixed(1)}" r="${(w * .28).toFixed(1)}"/>`;
+        x -= w;
+      }
+    }
+    d += `L0 ${B}Z`;
+    sec.insertAdjacentHTML("beforeend",
+      `<svg class="drip" viewBox="0 0 ${W} 90" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/>${extra}</svg>`);
+  });
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -226,6 +253,7 @@ function reveal() {
   document.querySelectorAll(".extra").forEach((s) => io.observe(s));
 }
 
+drips();
 renderSocials();
 renderGallery();
 renderReviews();
