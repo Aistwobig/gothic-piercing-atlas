@@ -112,7 +112,6 @@ function renderInfo(p) {
   if (!p) {
     info.innerHTML = `
       <div class="card intro">
-        <p class="eyebrow">Welcome, dark one</p>
         <h2>Choose a piercing</h2>
         <p>Pick one from the list, or click any jewel on the model. The camera glides to it and tells you everything about it.</p>
         <ul class="howto"><li><b>Drag</b> to turn her around 360°</li><li><b>Scroll / pinch</b> to zoom</li><li><b>${PIERCINGS.length}</b> piercings to explore</li></ul>

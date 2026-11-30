@@ -48,6 +48,7 @@
   </header>
 
   <main class="layout">
+    <h2 class="sr-only">Piercing atlas</h2>
     <nav class="menu" id="menu" aria-label="Piercing types"></nav>
 
     <section class="stage" id="stage" aria-label="3D model, drag to rotate">
@@ -89,7 +90,6 @@
     <!-- ============================== GALLERY ============================== -->
     <section class="extra" id="gallery" aria-labelledby="gallery-h">
       <div class="sec-head">
-        <p class="eyebrow">Fresh &amp; healed</p>
         <h2 id="gallery-h">Gallery</h2>
         <p>Real work, real people. Tap a photo to see it bigger.</p>
       </div>
@@ -106,7 +106,6 @@
     <!-- ============================== PRICES ============================== -->
     <section class="extra" id="prices" aria-labelledby="prices-h">
       <div class="sec-head">
-        <p class="eyebrow">The menu</p>
         <h2 id="prices-h">Price list</h2>
         <p>Tap any piercing to book it.</p>
       </div>
@@ -117,7 +116,6 @@
     <!-- ============================== BOOKING ============================== -->
     <section class="extra" id="book" aria-labelledby="book-h">
       <div class="sec-head">
-        <p class="eyebrow">Claim your spot</p>
         <h2 id="book-h">Book an appointment</h2>
         <p>Fill this in and press send. Your request is copied and Instagram opens, so you can paste it to us in a DM.</p>
       </div>
@@ -152,13 +150,13 @@
           <textarea name="notes" rows="3" placeholder="Jewelry you like, questions, allergies…"></textarea></label>
         <label class="tick"><input type="checkbox" name="first"> This is my first piercing</label>
         <label class="tick"><input type="checkbox" name="age" required> I'm 18+, or I'll come with a parent/guardian <span class="req">*</span></label>
+        <small class="err tick-err">Please confirm you're 18+, or that a parent/guardian will be there.</small>
         <div class="bf-foot">
           <p class="bf-total" id="bf-total"></p>
           <button type="submit" class="btn">✠ Send booking request</button>
         </div>
       </form>
       <div class="bf-done" id="bf-done" hidden>
-        <p class="eyebrow">Almost done</p>
         <h3>Your request is copied!</h3>
         <p>Paste it into the Instagram chat that just opened and send it. We'll reply to confirm your slot.</p>
         <pre id="bf-msg"></pre>
@@ -173,7 +171,6 @@
     <!-- ============================== REVIEWS ============================== -->
     <section class="extra" id="reviews" aria-labelledby="reviews-h">
       <div class="sec-head">
-        <p class="eyebrow">Kind words</p>
         <h2 id="reviews-h">Reviews</h2>
         <div class="review-summary" id="review-summary"></div>
       </div>
@@ -203,7 +200,6 @@
     <!-- ============================== CONTACT ============================== -->
     <section class="extra" id="contact" aria-labelledby="contact-h">
       <div class="sec-head">
-        <p class="eyebrow">Find us</p>
         <h2 id="contact-h">Contact</h2>
         <p>Questions about a piercing, jewelry or aftercare? Send a message.</p>
       </div>

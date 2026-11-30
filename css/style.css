@@ -205,7 +205,7 @@ button { font: inherit; color: inherit; }
 /* ---------- footer ---------- */
 .foot { text-align: center; padding: 6px 24px 18px; font-size: 15px; color: var(--ash); }
 .foot p { margin: 2px 0; }
-.made { font-family: var(--caps); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--blood); opacity: .75; }
+.made { font-family: var(--caps); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #ff5c7c; }
 
 /* ---------- page entrance ---------- */
 .top, .menu, .stage, .info { opacity: 0; transform: translateY(10px); transition: opacity .8s, transform .8s; }
@@ -237,3 +237,10 @@ body.ready .menu { transition-delay: .1s; } body.ready .stage { transition-delay
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- finishing: wrapping, selection, caret, scrollbar ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+::selection { background: rgba(179, 18, 63, .6); color: #fff; }
+input, textarea { caret-color: var(--blood); }
+html { scrollbar-color: #5a1a3a #0c0712; }

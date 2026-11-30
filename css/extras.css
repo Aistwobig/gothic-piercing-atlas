@@ -70,7 +70,6 @@ html { scroll-behavior: smooth; }
 .drip circle { animation: drop var(--t, 5s) ease-in var(--dl, 0s) infinite; }
 @keyframes drop { 0%, 60% { transform: translateY(0); opacity: 1; } 95% { opacity: .9; } 100% { transform: translateY(70px); opacity: 0; } }
 .sec-head { text-align: center; margin-bottom: 24px; position: relative; }
-.sec-head .eyebrow { margin-bottom: 4px; }
 .sec-head h2 { margin: 0; font-family: var(--black); font-weight: 400; font-size: clamp(38px, 5vw, 54px); line-height: 1.05; color: #fff; }
 .sec-head p { margin: 8px auto 0; max-width: 560px; color: #e3d2dc; }
 .sec-head::after { content: "✠"; display: block; margin-top: 10px; color: var(--blood); opacity: .7; font-size: 16px; letter-spacing: 1em; }
@@ -188,7 +187,7 @@ html { scroll-behavior: smooth; }
 .review figcaption small { color: var(--ash); font-size: 15px; }
 .review.sample { border-style: dashed; }
 .badge {
-  position: absolute; top: -10px; left: 18px; padding: 2px 10px; border-radius: 999px; font-family: var(--caps); font-size: 10px;
+  position: absolute; top: -10px; left: 18px; padding: 2px 10px; border-radius: 999px; font-family: var(--caps); font-size: 11px;
   letter-spacing: .2em; text-transform: uppercase; background: var(--plum); border: 1px solid rgba(138, 77, 255, .6); color: #e8dcff;
 }
 
@@ -216,10 +215,13 @@ fieldset.bf legend { margin-bottom: 8px; padding: 0; }
   transition: border-color .2s, box-shadow .2s, background .2s; color-scheme: dark; width: 100%;
 }
 .bf select option, .bf select optgroup { background: #1b1023; color: var(--bone); }
-.bf input::placeholder, .bf textarea::placeholder { color: rgba(169, 152, 179, .7); }
+.bf input::placeholder, .bf textarea::placeholder { color: #d6a6b8; }
 .bf input:focus, .bf select:focus, .bf textarea:focus { border-color: rgba(255, 42, 85, .7); box-shadow: 0 0 0 3px rgba(255, 42, 85, .15); background: rgba(255, 42, 85, .05); }
 .bf textarea { resize: vertical; }
-.err { display: none; color: #ff7d95; }
+.err { display: none; color: #ff9aac; }
+.tried .tick:has(:invalid) + .tick-err { display: block; margin: -4px 0 12px 30px; }
+#book { --ash: #d4b8c6; }                       /* labels stay readable on the wine band */
+.book-form :is(input, select, textarea) { scroll-margin-top: 110px; }   /* errors don't hide under the sticky bar */
 .tried .bf :invalid { border-color: rgba(255, 90, 120, .8); }
 .tried .bf:has(:invalid) .err { display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
