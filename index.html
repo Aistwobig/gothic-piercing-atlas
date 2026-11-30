@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extras.css">
   <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -26,6 +27,10 @@
       <span class="title">pierce.w.seika</span>
     </a>
     <p class="tagline">A gothic piercing atlas</p>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#stage">Atlas</a>
+      <a href="#socials">Socials</a>
+    </nav>
   </header>
 
   <main class="layout">
@@ -66,11 +71,25 @@
     <aside class="info" id="info"></aside>
   </main>
 
+  <div class="extras">
+    <!-- ============================== SOCIALS ============================== -->
+    <section class="extra" id="socials" aria-labelledby="socials-h">
+      <div class="sec-head">
+        <p class="eyebrow">Follow the dark</p>
+        <h2 id="socials-h">Socials</h2>
+        <p>Fresh piercings, healed results and new jewelry, posted first on socials.</p>
+      </div>
+      <div class="social-list" id="social-list"></div>
+    </section>
+  </div>
+
   <footer class="foot">
+    <div class="foot-socials" id="foot-socials"></div>
     <p>Pain and healing times are typical ranges and differ for everyone. Always visit a licensed, reputable piercer.</p>
     <p class="made">made with love, in the dark ♡</p>
   </footer>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/extras.js"></script>
 </body>
 </html>

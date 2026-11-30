@@ -1,0 +1,48 @@
+// The sections under the 3D atlas. All the details come from site.js.
+import { SITE } from "./site.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// ------------------------------------------------------------------ icons
+const ICON = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
+  facebook: '<path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.9v3h2.6V21"/>',
+  x: '<path d="M4 4l16 16M20 4 4 20"/>',
+  email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>',
+  whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19.2z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+export const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+// ------------------------------------------------------------------ socials
+export const SOCIALS = [
+  { key: "instagram", label: "Instagram", url: (v) => `https://instagram.com/${v}`, show: (v) => `@${v}` },
+  { key: "tiktok", label: "TikTok", url: (v) => `https://www.tiktok.com/@${v}`, show: (v) => `@${v}` },
+  { key: "facebook", label: "Facebook", url: (v) => `https://facebook.com/${v}`, show: (v) => v },
+  { key: "x", label: "X", url: (v) => `https://x.com/${v}`, show: (v) => `@${v}` },
+].filter((s) => SITE[s.key]);
+
+function renderSocials() {
+  const list = $("#social-list");
+  if (!SOCIALS.length) { $("#socials").hidden = true; return; }
+  list.innerHTML = SOCIALS.map((s) => `
+    <a class="social" href="${esc(s.url(SITE[s.key]))}" target="_blank" rel="noopener">
+      ${icon(s.key)}<span><b>${s.label}</b><small>${esc(s.show(SITE[s.key]))}</small></span><i aria-hidden="true">↗</i>
+    </a>`).join("");
+  $("#foot-socials").innerHTML = SOCIALS.map((s) =>
+    `<a href="${esc(s.url(SITE[s.key]))}" target="_blank" rel="noopener" aria-label="${s.label}">${icon(s.key)}</a>`).join("");
+}
+
+// reveal sections as they scroll into view
+function reveal() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+    { threshold: 0.12 });
+  document.querySelectorAll(".extra").forEach((s) => io.observe(s));
+}
+
+renderSocials();
+reveal();

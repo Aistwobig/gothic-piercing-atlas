@@ -1,0 +1,58 @@
+/* Sections under the 3D atlas: socials, reviews, booking + contact. Uses the colours from style.css. */
+html { scroll-behavior: smooth; }
+
+/* header links */
+.topnav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; width: 100%; margin-top: 4px; }
+.topnav a {
+  color: var(--ash); text-decoration: none; font-family: var(--caps); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid transparent; transition: color .2s, border-color .2s, background .2s;
+}
+.topnav a:hover { color: #fff; border-color: rgba(255, 42, 85, .45); background: rgba(255, 42, 85, .1); }
+.topnav a.cta { color: #fff; border-color: rgba(255, 42, 85, .6); background: rgba(255, 42, 85, .16); }
+
+/* section shell */
+.extras { width: 100%; max-width: 1180px; margin: 0 auto; padding: 30px 24px 10px; display: grid; gap: 34px; }
+.extra {
+  position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 26px 26px 8px 8px;
+  padding: 34px 36px 32px; backdrop-filter: blur(6px); overflow: hidden; scroll-margin-top: 20px;
+  opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.extra.in { opacity: 1; transform: none; }
+.extra::before {
+  content: ""; position: absolute; inset: -50% auto auto -10%; width: 50%; aspect-ratio: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(138, 77, 255, .14), transparent 65%);
+}
+.sec-head { text-align: center; margin-bottom: 24px; position: relative; }
+.sec-head .eyebrow { margin-bottom: 4px; }
+.sec-head h2 { margin: 0; font-family: var(--black); font-weight: 400; font-size: clamp(38px, 5vw, 54px); line-height: 1.05; color: #fff; }
+.sec-head p { margin: 8px auto 0; max-width: 560px; color: #e3d2dc; }
+.sec-head::after { content: "✠"; display: block; margin-top: 10px; color: var(--blood); opacity: .7; font-size: 16px; letter-spacing: 1em; }
+.ico { width: 22px; height: 22px; flex: none; }
+
+/* socials */
+.social-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 280px)); justify-content: center; gap: 14px; position: relative; }
+.social {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--bone);
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--line); transition: transform .25s, border-color .25s, box-shadow .25s, background .25s;
+}
+.social .ico { width: 30px; height: 30px; color: var(--blood); }
+.social span { display: grid; }
+.social b { font-family: var(--caps); font-size: 14px; letter-spacing: .14em; }
+.social small { color: var(--ash); font-size: 16px; }
+.social i { margin-left: auto; font-style: normal; color: var(--ash); transition: transform .25s, color .25s; }
+.social:hover { transform: translateY(-3px); border-color: rgba(255, 42, 85, .5); background: rgba(255, 42, 85, .08); box-shadow: 0 14px 30px -18px rgba(255, 42, 85, .7); }
+.social:hover i { transform: translate(3px, -3px); color: var(--blood); }
+
+/* footer social icons */
+.foot-socials { display: flex; justify-content: center; gap: 10px; margin: 6px 0 8px; }
+.foot-socials a {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--bone);
+  border: 1px solid var(--line); transition: color .2s, border-color .2s, transform .2s;
+}
+.foot-socials a:hover { color: var(--blood); border-color: rgba(255, 42, 85, .5); transform: translateY(-2px); }
+
+@media (max-width: 760px) {
+  .extras { padding: 18px 16px 6px; gap: 22px; }
+  .extra { padding: 26px 18px 22px; border-radius: 20px 20px 8px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .extra { opacity: 1; transform: none; } }
