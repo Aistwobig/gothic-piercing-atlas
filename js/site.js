@@ -25,4 +25,17 @@ export const SITE = {
 //  { src: "images/gallery/helix.jpg", caption: "Double helix, healed" },
 // ================================================================
 export const GALLERY = [
+  // from instagram.com/pierce.w.seika
+  { src: "images/gallery/septum.jpg", caption: "Septum · ₱350" },
+  { src: "images/gallery/lobe-cross.jpg", caption: "Lobe · ₱250" },
+  { src: "images/gallery/tragus.jpg", caption: "Tragus · ₱350" },
+  { src: "images/gallery/nostril.jpg", caption: "Nostril · ₱350" },
+  { src: "images/gallery/triple-helix-tragus.jpg", caption: "Triple helix ₱750 + tragus ₱350" },
+  { src: "images/gallery/eyebrow.jpg", caption: "Eyebrow · ₱350" },
+  { src: "images/gallery/conch.jpg", caption: "Conch · ₱350" },
+  { src: "images/gallery/helix.jpg", caption: "Helix · ₱350" },
+  { src: "images/gallery/lobe-conch.jpg", caption: "Lobe ₱250 + conch ₱350" },
+  { src: "images/gallery/lobe-hoop.jpg", caption: "Lobe · ₱250" },
+  { src: "images/gallery/lobe-single.jpg", caption: "Lobe, one side · ₱200" },
+  { src: "images/gallery/lobe-single-2.jpg", caption: "Lobe, one side · ₱200" },
 ];
