@@ -30,9 +30,12 @@ export const SOCIALS = [
 function renderSocials() {
   const list = $("#social-list");
   if (!SOCIALS.length) { $("#socials").hidden = true; return; }
-  list.innerHTML = SOCIALS.map((s) => `
-    <a class="social" href="${esc(s.url(SITE[s.key]))}" target="_blank" rel="noopener">
-      ${icon(s.key)}<span><b>${s.label}</b><small>${esc(s.show(SITE[s.key]))}</small></span><i aria-hidden="true">↗</i>
+  // big outlined icons; the piercer's own account goes last
+  const big = SOCIALS.map((s) => ({ ic: s.key, label: s.label, url: s.url(SITE[s.key]), handle: s.show(SITE[s.key]) }));
+  if (SITE.piercer) big.push({ ic: "instagram", label: "The piercer", url: `https://instagram.com/${SITE.piercer}`, handle: `@${SITE.piercer}` });
+  list.innerHTML = big.map((s, i) => `
+    <a class="social" href="${esc(s.url)}" target="_blank" rel="noopener" style="--r:${i % 2 ? 4 : -5}deg">
+      <span class="s-ico">${icon(s.ic)}</span><b>${esc(s.label)}</b><small>${esc(s.handle)}</small>
     </a>`).join("");
   $("#foot-socials").innerHTML = SOCIALS.map((s) =>
     `<a href="${esc(s.url(SITE[s.key]))}" target="_blank" rel="noopener" aria-label="${s.label}">${icon(s.key)}</a>`).join("");
