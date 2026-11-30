@@ -221,14 +221,6 @@ export async function loadSeika(url) {
   // conch: hoop through the bowl, wrapping round to the back rim
   h = put("conch", earAt(0.42, 0.48), earView);
   hoop("conch", h, V(0.45, 1, 0), 0.22, V(0, 0, -1), 0.006);
-  // anti-tragus: small hoop on the bump above the lobe, opposite the tragus
-  h = put("anti-tragus", earAt(0.6, 0.33), earView);
-  hoop("anti-tragus", h, V(0.8, 0, 0.6), 0.055, V(0, -1, -0.3));
-  // snug (not on the chart): short bar on the inner ridge, between the flat and the conch
-  h = put("snug", earAt(0.27, 0.62), earView);
-  bar("snug", lift(earAt(0.26, 0.67), 0.01), lift(earAt(0.28, 0.57), 0.01), 0.0045, 0.008);
-  // orbital (not on the chart): small hoop on the lower back rim
-  h = put("orbital", earAt(0.08, 0.5), earView); hoop("orbital", h, V(0.55, 1, 0.1), 0.07, V(0, 0, -1));
 
   // face
   const tip = nose.p;
@@ -239,7 +231,6 @@ export async function loadSeika(url) {
   bar("bridge", lift(h, 0.014).add(V(-0.04 * K, 0, 0)), lift(h, 0.014).add(V(0.04 * K, 0, 0)), 0.005, 0.011);
   h = front(browB.max.x - 0.06 * H, browY); spots.eyebrow = faceView(h.p, 1.2, 0.35);   // her left brow: bangs cover the right one
   bar("eyebrow", lift(h, 0.012).add(V(0, 0.03 * K, 0)), lift(h, 0.012).add(V(0, -0.025 * K, 0)), 0.005, 0.011);
-  h = front(cx - 0.17 * H, mouthY + 0.03 * H); spots.dimple = faceView(h.p, 1.2, -0.35); gem("dimple", lift(h, 0.008), 0.012, 0x7a1fa2);
   // mouth
   h = front(cx, mouthB.min.y - 0.035 * H); spots.labret = faceView(h.p, 1.1); ball("labret", lift(h, 0.008), 0.012);
   h = front(cx, mouthY + 0.014 * H); spots.medusa = faceView(h.p, 1.1); gem("medusa", lift(h, 0.008), 0.011, 0xb3123f);
@@ -250,7 +241,7 @@ export async function loadSeika(url) {
   }
   spots["snake-bites"] = faceView(front(cx, mouthB.min.y).p, 1.1, 0.25);
 
-  // body: navel on the bare belly, dermal on the bare chest inside the top's cut-out
+  // body: navel on the bare belly
   // the longest stretch of heights (y0..y1) where the first thing seen from the front at x is bare skin, not clothes
   const bareSkin = (x, y0, y1) => {
     let best = null, start = null, last = null;
@@ -274,11 +265,7 @@ export async function loadSeika(url) {
   gem("navel", nv.clone().add(V(0, -0.2 * D, 0.08 * D)), 0.026, 0x8a1fb0);
   ball("navel", nv.clone().add(V(0, -0.38 * D, 0.08 * D)), 0.01);
   spots.navel = { focus: nv, dir: V(0.15, 0.08, 1).normalize(), dist: 2.2 * H };
-  const cut = bareSkin(cx + 0.13 * H, chinY - 1.1 * H, chinY - 0.15 * H);
-  const chest = bodyFront(cx + 0.13 * H, cut ? (cut[0] + cut[1]) / 2 : chinY - 0.55 * H);
-  gem("dermal", lift(chest, 0.012), 0.022, 0xb3123f);
-  spots.dermal = { focus: chest.p, dir: V(0.25, 0.15, 1).normalize(), dist: 1.9 * H };
-  if (debug) Object.assign(window.__seika, { belly, cut, navel, chest });
+  if (debug) Object.assign(window.__seika, { belly, navel });
 
   // where the scroll intro starts: a close-up of her eyes
   const eyeC = V(cx, eyeY, irisB.max.z);

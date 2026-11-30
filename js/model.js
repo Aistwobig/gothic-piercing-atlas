@@ -314,11 +314,10 @@ export function buildScene() {
     b.position.set(-0.38, HEAD_Y + 0.27, 0.32); b.rotation.set(-0.3, -0.6, 0.35); root.add(b);
   }
 
-  // ---------------------------------------------------------------- navel + collarbone
+  // ---------------------------------------------------------------- navel
   const belly = hit(torso, V(0, -0.5, 3), V(0, 0, -1));
   const navelDip = new THREE.Mesh(new THREE.CircleGeometry(0.02, 12), M.skinShade);
   navelDip.scale.set(0.7, 1.2, 1); place(navelDip, belly, 0.003);
-  const collar = hit(torso, V(0.17, 0.62, 3), V(0, 0, -1));
   // pedestal
   const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.18, 10), M.stone);
   ped.position.y = -1.52; root.add(ped);
@@ -367,10 +366,6 @@ export function buildScene() {
   bar("rook", out(E(0.068, 0.145, -0.05), 0.012), out(E(0.07, 0.085, -0.08), 0.012), 0.005, 0.01); spots.rook = earView(p);
   p = E(0.05, 0.045, 0.03); ring("daith", out(p, 0.02).add(V(0, -0.018, 0)), earOut, 0.026, 0.0065); spots.daith = earView(p);
   p = E(0.072, -0.035, 0.075); ball("tragus", out(p, 0.002), 0.011); spots.tragus = earView(p);
-  p = E(0.076, -0.1, -0.08); ball("anti-tragus", out(p, 0.002), 0.011); spots["anti-tragus"] = earView(p);
-  bar("snug", out(E(0.075, 0.04, -0.12), 0.01), out(E(0.073, -0.03, -0.115), 0.01), 0.005, 0.01);
-  spots.snug = earView(E(0.075, 0.005, -0.12));
-  p = rimRing("orbital", 0.72, 0.045); spots.orbital = earView(p);
 
   // face
   const tip = noseTip.clone();
@@ -381,7 +376,6 @@ export function buildScene() {
   const eb = face(-0.29, EYE_Y + 0.17);
   bar("eyebrow", eb.p.clone().addScaledVector(eb.n, 0.012).add(V(0, 0.035, 0)), eb.p.clone().addScaledVector(eb.n, 0.012).add(V(0, -0.025, 0)), 0.005, 0.011);
   spots.eyebrow = faceView(eb.p, 1.6, -0.3);
-  const dm = face(-0.2, LIP_Y + 0.02); gem("dimple", dm.p.clone().addScaledVector(dm.n, 0.008), 0.012, 0x7a1fa2); spots.dimple = faceView(dm.p, 1.6, -0.35);
   // mouth
   const lb = face(0, LIP_Y - 0.065); ball("labret", lb.p.clone().addScaledVector(lb.n, 0.008), 0.012); spots.labret = faceView(lb.p, 1.45);
   const md = face(0, LIP_Y + 0.055); gem("medusa", md.p.clone().addScaledVector(md.n, 0.008), 0.011, 0xb3123f); spots.medusa = faceView(md.p, 1.45);
@@ -398,8 +392,6 @@ export function buildScene() {
   gem("navel", nv.clone().add(V(0, -0.05, 0.02)), 0.026, 0x8a1fb0);
   ball("navel", nv.clone().add(V(0, -0.095, 0.02)), 0.01);
   spots.navel = { focus: nv, dir: V(0.15, 0.08, 1).normalize(), dist: 2.6 };
-  gem("dermal", collar.p.clone().addScaledVector(collar.n, 0.012), 0.022, 0xb3123f);
-  spots.dermal = { focus: collar.p, dir: V(0.25, 0.15, 1).normalize(), dist: 2.2 };
 
   return { root, spots, jewelry: J, headY: HEAD_Y };
 }
