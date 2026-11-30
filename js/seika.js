@@ -125,7 +125,19 @@ export async function loadSeika(url) {
     z0: Math.min(...earCells.map((c) => c.z)), z1: Math.max(...earCells.map((c) => c.z)),
   };
   // u: 0 = back rim .. 1 = front (where it joins the face, by the tragus);  w: 0 = bottom of the lobe .. 1 = top of the rim
-  const earAt = (u, w) => sideHit(ear.y0 + (ear.y1 - ear.y0) * w, ear.z0 + (ear.z1 - ear.z0) * u);
+  // A ray from the side can slip past the ear's edge and hit the side of the head behind it (under the hair), so a spot
+  // only counts if it lands on the ear itself; otherwise step towards the middle of the ear until it does.
+  const onEar = (h) => h && h.p.x > rimX - 0.06 * H;
+  const earAt = (u, w) => {
+    const y = ear.y0 + (ear.y1 - ear.y0) * w;
+    for (let k = 0; k <= 30; k++) {
+      for (const sgn of [1, -1]) {
+        const uu = u + sgn * k * 0.02, h = sideHit(y, ear.z0 + (ear.z1 - ear.z0) * uu);
+        if (onEar(h)) return h;
+      }
+    }
+    return sideHit(y, ear.z0 + (ear.z1 - ear.z0) * u);
+  };
   const earOut = V(1, 0, 0);
   if (debug) Object.assign(window.__seika, { ear, rimX, H, cx, earAt, cells });
 
@@ -174,8 +186,8 @@ export async function loadSeika(url) {
   let h = put("lobe", earAt(0.62, 0.12), earView); hoop("lobe", h, V(0.25, 0, 1), 0.16, down);
   h = put("upper-lobe", earAt(0.42, 0.27), earView); gem("upper-lobe", lift(h, 0.005), 0.011, 0x7a1fa2);
   // helix: two hoops hugging the upper back rim
-  h = put("helix", earAt(0.16, 0.8), earView);
-  hoop("helix", h, V(0.8, 0.95, 0.3), 0.1, back); hoop("helix", earAt(0.14, 0.68), V(0.8, 1, 0.15), 0.1, back);
+  h = put("helix", earAt(0.07, 0.8), earView);
+  hoop("helix", h, V(0.5, 0.95, 0.3), 0.055, back); hoop("helix", earAt(0.07, 0.68), V(0.5, 1, 0.15), 0.055, back);
   // forward helix: a little triangle of three studs at the front of the top rim
   h = put("forward-helix", earAt(0.85, 0.84), earView);
   ball("forward-helix", lift(h, 0.005), 0.0075);
@@ -194,11 +206,11 @@ export async function loadSeika(url) {
   // tragus: stud on the little flap in front of the ear canal
   h = put("tragus", earAt(0.93, 0.47), earView); ball("tragus", lift(h, 0.004), 0.011);
   // conch: hoop through the middle of the bowl, wrapping round the back rim
-  h = put("conch", earAt(0.42, 0.5), earView); hoop("conch", h, V(0.9, 1, 0), 0.24, back, 0.006);
+  h = put("conch", earAt(0.42, 0.5), earView); hoop("conch", h, V(0.9, 1, 0), 0.2, back, 0.006);
   // anti-tragus: small hoop on the bump above the lobe, opposite the tragus
   h = put("anti-tragus", earAt(0.64, 0.41), earView); hoop("anti-tragus", h, V(0.6, 0, 1), 0.07, V(0, -1, -0.4));
   // orbital: hoop through two holes on the lower back rim
-  h = put("orbital", earAt(0.1, 0.42), earView); hoop("orbital", h, V(0.8, 1, 0.1), 0.1, back);
+  h = put("orbital", earAt(0.07, 0.42), earView); hoop("orbital", h, V(0.5, 1, 0.1), 0.055, back);
 
   // face
   const tip = nose.p;
