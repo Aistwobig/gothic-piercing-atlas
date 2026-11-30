@@ -156,7 +156,8 @@ function flyTo(pos, target, ms = 1400) {
              t0: performance.now(), ms: reduceMotion ? 1 : ms };
 }
 
-function select(id, { fly = true } = {}) {
+const phone = matchMedia("(max-width: 760px)");
+function select(id, { fly = true, reveal = true } = {}) {
   const p = byId[id];
   if (!p) return;
   current = p;
@@ -164,6 +165,10 @@ function select(id, { fly = true } = {}) {
   menu.querySelectorAll("button[data-id]").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
   menu.querySelector(`button[data-id="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
   renderInfo(p);
+  if (reveal && phone.matches) {
+    const top = info.getBoundingClientRect().top;
+    if (top > innerHeight * 0.8) scrollBy({ top: top - innerHeight * 0.6, behavior: reduceMotion ? "auto" : "smooth" });
+  }
   setAutoRotate(false);
   applyJewelryVisibility();
   const s = spots[id];
@@ -321,7 +326,7 @@ function tick() {
 // ------------------------------------------------------------------ start
 renderInfo(null);
 const fromHash = decodeURIComponent(location.hash.slice(1));
-if (byId[fromHash]) select(fromHash);
+if (byId[fromHash]) select(fromHash, { reveal: false });
 window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (byId[id]) select(id); });
 document.body.classList.add("ready");
 tick();
