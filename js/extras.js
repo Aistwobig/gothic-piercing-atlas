@@ -45,7 +45,7 @@ function renderGallery() {
   const grid = $("#gallery-grid");
   if (!GALLERY.length) {                                  // no photos yet: empty gothic frames
     grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
-      <figure class="g-item empty" style="--d:${i * 70}ms"><div class="g-ph" aria-hidden="true">✠</div>
+      <figure class="g-item empty" style="--d:${i * 70}ms"><div class="g-ph" aria-hidden="true"></div>
         <figcaption>Photo coming soon</figcaption></figure>`).join("");
     return;
   }
@@ -117,7 +117,7 @@ function renderMarquee() {
   const price = (n) => peso(MENU.flatMap((g) => g.items).find((x) => x.name === n).price);
   const bits = ["Gothic piercings in Pampanga", "San Fernando · Angeles City · Mexico",
     ...["Lobe", "Helix", "Septum"].map((n) => `${n} ${price(n)}`), "Book through Instagram"];
-  const line = bits.map((b) => `✠ ${b} `).join("") + "  ";
+  const line = bits.map((b) => `${b}\u2003·\u2003`).join("");
   $("#marquee").innerHTML = `<span>${esc(line)}</span><span>${esc(line)}</span>`;
 }
 
@@ -169,7 +169,7 @@ function setupBooking() {
     const f = new FormData(form), p = find(f.get("piercing"));
     const when = new Date(f.get("date") + "T00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
     msg = [
-      `Hi ${SITE.name}! I'd like to book a piercing ✠`,
+      `Hi ${SITE.name}! I'd like to book a piercing.`,
       `Name: ${f.get("name")}`,
       `Contact: ${f.get("contact")}`,
       `Piercing: ${p.name} (${peso(p.price)})`,

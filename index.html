@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pierce.w.seika · A Gothic Piercing Atlas</title>
-  <meta name="description" content="An interactive gothic piercing atlas: spin a low-poly 3D model and explore every piercing, from lobe to industrial.">
+  <title>pierce.w.seika · Piercings in San Fernando, Pampanga</title>
+  <meta name="description" content="Gothic piercings in San Fernando, Angeles City and Mexico, Pampanga. See real work and prices, then book through Instagram.">
   <meta name="theme-color" content="#0b0809">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2v28M8 10h16' stroke='%23ff2a55' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
   <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
   <nav class="topnav" id="topnav" aria-label="Sections">
-    <a class="mini" href="#top" aria-label="Back to top"><span aria-hidden="true">✠</span> pierce.w.seika</a>
+    <a class="mini" href="#top" aria-label="Back to top">pierce.w.seika</a>
     <div class="links">
       <a href="#stage" data-spy="stage">Atlas</a>
       <a href="#gallery" data-spy="gallery">Gallery</a>
@@ -65,9 +65,9 @@
       </svg>
 
       <div class="toolbar" role="toolbar" aria-label="View controls">
-        <button type="button" id="btn-spin" aria-pressed="true" title="Auto-rotate 360°"><span aria-hidden="true">⟳</span> 360°</button>
-        <button type="button" id="btn-home" title="Reset view"><span aria-hidden="true">⌂</span> Full view</button>
-        <button type="button" id="btn-all" aria-pressed="true" title="Show every piece of jewelry"><span aria-hidden="true">✦</span> All jewelry</button>
+        <button type="button" id="btn-spin" aria-pressed="true" title="Auto-rotate 360°"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg> 360°</button>
+        <button type="button" id="btn-home" title="Reset view"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg> Full view</button>
+        <button type="button" id="btn-all" aria-pressed="true" title="Show every piece of jewelry"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg> All jewelry</button>
       </div>
       <p class="hint">Drag to turn · scroll to zoom · click a jewel</p>
       <div class="tooltip" id="tooltip" role="status"></div>
@@ -82,15 +82,15 @@
     <section class="extra" id="gallery" aria-labelledby="gallery-h">
       <div class="sec-head">
         <h2 id="gallery-h">Gallery</h2>
-        <p>Real work, real people. Tap a photo to see it bigger.</p>
+        <p>Recent work from her Instagram. Tap a photo to see it bigger.</p>
       </div>
       <div class="gallery-grid" id="gallery-grid"></div>
     </section>
     <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-      <button type="button" class="lb-close" aria-label="Close">✕</button>
-      <button type="button" class="lb-nav prev" data-nav="-1" aria-label="Previous photo">‹</button>
+      <button type="button" class="lb-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="lb-nav prev" data-nav="-1" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <img alt="">
-      <button type="button" class="lb-nav next" data-nav="1" aria-label="Next photo">›</button>
+      <button type="button" class="lb-nav next" data-nav="1" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <p></p>
     </dialog>
 
@@ -176,7 +176,7 @@
         <div class="review-summary" id="review-summary"></div>
       </div>
       <div class="review-list" id="review-list"></div>
-      <p class="left"><a class="btn ghost" id="review-cta" href="#" target="_blank" rel="noopener">✎ Leave a review</a></p>
+      <p class="left"><a class="btn ghost" id="review-cta" href="#" target="_blank" rel="noopener">Leave a review</a></p>
     </section>
 
     <!-- ============================== SOCIALS ============================== -->
@@ -209,7 +209,7 @@
     <div class="wordmark" aria-hidden="true">
       <span class="wm">pierce<i>.</i>w<i>.</i>seika</span>
     </div>
-    <p class="made">© <span id="year"></span> pierce.w.seika · made with love, in the dark ♡</p>
+    <p class="made">© <span id="year"></span> pierce.w.seika · San Fernando, Pampanga</p>
   </footer>
 
   <script type="module" src="js/main.js"></script>

@@ -1,10 +1,10 @@
 // Every piercing on the atlas. `spot` tells the 3D scene where the jewelry sits (see model.js).
 // Pain is 1–5. Healing times are the typical ranges piercers quote; everyone heals differently.
 export const CATEGORIES = [
-  { id: "ear", name: "Ear", glyph: "☾" },
-  { id: "face", name: "Face", glyph: "✟" },
-  { id: "mouth", name: "Mouth", glyph: "❦" },
-  { id: "body", name: "Body", glyph: "✦" },
+  { id: "ear", name: "Ear" },
+  { id: "face", name: "Face" },
+  { id: "mouth", name: "Mouth" },
+  { id: "body", name: "Body" },
 ];
 
 export const PIERCINGS = [

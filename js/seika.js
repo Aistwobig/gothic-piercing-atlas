@@ -13,10 +13,10 @@ const WAIST = 0.585;                      // the waist, as a share of her height
 // mapped textures without perspective correction (they warp), used 15-bit colour with dithering and blocky textures.
 const U = {
   uRes: { value: new THREE.Vector2(320, 240) },          // the low render resolution (set by main.js on resize)
-  uAmb: { value: new THREE.Color(0x5e4d74) },
+  uAmb: { value: new THREE.Color(0x5e5258) },
   uKeyDir: { value: V(2.5, 4, 4).normalize() }, uKeyCol: { value: new THREE.Color(0xffe2d6).multiplyScalar(0.8) },
   uRimDir: { value: V(-4, 2, -3).normalize() }, uRimCol: { value: new THREE.Color(0xff2a55).multiplyScalar(0.7) },
-  uRim2Dir: { value: V(4, 1, -4).normalize() }, uRim2Col: { value: new THREE.Color(0x8a4dff).multiplyScalar(0.5) },
+  uRim2Dir: { value: V(4, 1, -4).normalize() }, uRim2Col: { value: new THREE.Color(0xf0e2dc).multiplyScalar(0.35) },
 };
 const vertexShader = /* glsl */ `
   uniform vec2 uRes; uniform float uLit;

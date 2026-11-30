@@ -69,7 +69,6 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 10px; margin: 4px 8px 6px;
   font-family: var(--caps); font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--ash);
 }
-.cat .glyph { color: var(--blood); font-size: 16px; }
 .cat .count { margin-left: auto; font-family: var(--body); font-size: 13px; letter-spacing: 0; opacity: .7; }
 .cat ul { list-style: none; margin: 0; padding: 0; }
 .cat button {
@@ -142,7 +141,7 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.eyebrow { margin: 0; font-family: var(--caps); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--blood); }
+.eyebrow { margin: 0; font-family: var(--caps); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: #ff6b82; }
 .card h2 { margin: 4px 0 6px; font-family: var(--black); font-weight: 400; font-size: 44px; line-height: 1.05; color: #fff; }
 .where { margin: 0 0 14px; font-size: 19px; color: var(--bone); }
 .facts { margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -166,7 +165,7 @@ button { font: inherit; color: inherit; }
 .intro p { color: #e6dbd6; }
 .howto { margin: 12px 0 0; padding: 0; list-style: none; }
 .howto li { padding: 6px 0; border-top: 1px solid var(--line); }
-.howto b { font-family: var(--caps); font-size: 13px; letter-spacing: .1em; color: var(--blood); font-weight: 700; }
+.howto b { font-family: var(--caps); font-size: 13px; letter-spacing: .1em; color: #ff6b82; font-weight: 700; }
 
 /* ---------- footer ---------- */
 .foot { text-align: center; padding: 6px 24px 18px; font-size: 15px; color: var(--ash); }
@@ -210,3 +209,13 @@ p, li, figcaption { text-wrap: pretty; }
 ::selection { background: rgba(179, 18, 63, .6); color: #fff; }
 input, textarea { caret-color: var(--blood); }
 html { scrollbar-color: #4a1a22 #0b0809; }
+
+/* ---------- drawn icons (replace the old text symbols) ---------- */
+.i { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+.toolbar button { display: inline-flex; align-items: center; gap: 7px; }
+.step button { display: inline-flex; align-items: center; gap: 4px; }
+.step button .i { width: 14px; height: 14px; }
+.cat button .chev { width: 14px; height: 14px; }
+.lb-close .i, .lb-nav .i { width: 20px; height: 20px; }
+.pain { align-items: center; }
+.pain-n { margin-left: 8px; font-size: 15px; font-weight: 400; color: var(--ash); }

@@ -36,10 +36,10 @@ controls.autoRotate = !reduceMotion;
 controls.autoRotateSpeed = 1.1;
 
 // moody gothic lighting: cool fill, warm key, crimson + violet rims
-scene.add(new THREE.HemisphereLight(0x8c7aa8, 0x1a0c14, 0.9));
+scene.add(new THREE.HemisphereLight(0x9a8c8c, 0x1a0c10, 0.9));
 const key = new THREE.DirectionalLight(0xffe2d6, 2.2); key.position.set(2.5, 4, 4); scene.add(key);
 const rimR = new THREE.DirectionalLight(0xff2a55, 1.8); rimR.position.set(-4, 2, -3); scene.add(rimR);
-const rimV = new THREE.DirectionalLight(0x8a4dff, 1.1); rimV.position.set(4, 1, -4); scene.add(rimV);
+const rimV = new THREE.DirectionalLight(0xf0e2dc, 0.8); rimV.position.set(4, 1, -4); scene.add(rimV);
 const candle = new THREE.PointLight(0xff7a3c, 6, 6, 2); candle.position.set(0, -1.1, 1.3); scene.add(candle);
 
 // her VRoid model; if it can't load (e.g. opened without a server), fall back to the built-in model
@@ -89,11 +89,11 @@ for (const c of CATEGORIES) {
   const items = PIERCINGS.filter((p) => p.cat === c.id);
   const sec = document.createElement("section");
   sec.className = "cat";
-  sec.innerHTML = `<h3><span class="glyph">${c.glyph}</span>${c.name}<span class="count">${items.length}</span></h3>`;
+  sec.innerHTML = `<h3>${c.name}<span class="count">${items.length}</span></h3>`;
   const ul = document.createElement("ul");
   for (const p of items) {
     const li = document.createElement("li");
-    li.innerHTML = `<button type="button" data-id="${p.id}"><span>${p.name}</span><i aria-hidden="true">›</i></button>`;
+    li.innerHTML = `<button type="button" data-id="${p.id}"><span>${p.name}</span><i><svg class="i chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i></button>`;
     ul.append(li);
   }
   sec.append(ul);
@@ -114,7 +114,7 @@ function renderInfo(p) {
     info.innerHTML = `
       <div class="card intro">
         <h2>Choose a piercing</h2>
-        <p>Pick one from the list, or click any jewel on the model. The camera glides to it and tells you everything about it.</p>
+        <p>Pick a piercing from the list, or tap a jewel on the model, to see the pain, healing time, jewelry and price.</p>
         <ul class="howto"><li><b>Drag</b> to turn her around 360°</li><li><b>Scroll / pinch</b> to zoom</li><li><b>${PIERCINGS.length}</b> piercings to explore</li></ul>
       </div>`;
     return;
@@ -123,20 +123,20 @@ function renderInfo(p) {
   const i = PIERCINGS.indexOf(p);
   info.innerHTML = `
     <article class="card" aria-live="polite">
-      <p class="eyebrow">${cat.glyph} ${cat.name} piercing</p>
+      <p class="eyebrow">${cat.name} piercing</p>
       <h2>${p.name}</h2>
       <p class="where">${p.where}</p>
       <dl class="facts">
-        <div><dt>Pain</dt><dd class="pain" aria-label="${p.pain} out of 5">${thorns(p.pain)}</dd></div>
+        <div><dt>Pain</dt><dd class="pain" aria-label="${p.pain} out of 5">${thorns(p.pain)}<span class="pain-n">${p.pain}/5</span></dd></div>
         <div><dt>Healing</dt><dd>${p.heal}</dd></div>
         <div class="wide"><dt>Jewelry</dt><dd>${p.jewelry}</dd></div>
         <div class="wide price"><dt>Price</dt><dd>${PRICES[p.id] || "Not offered"}</dd></div>
       </dl>
-      <p class="tip"><span>✠</span>${p.tip}</p>
-      ${PRICES[p.id] ? `<a class="book-this" href="#book" data-book="${p.id}">✠ Book this piercing</a>` : ""}
+      <p class="tip">${p.tip}</p>
+      ${PRICES[p.id] ? `<a class="book-this" href="#book" data-book="${p.id}">Book this piercing</a>` : ""}
       <nav class="step">
-        <button type="button" data-step="-1">‹ ${PIERCINGS[(i - 1 + PIERCINGS.length) % PIERCINGS.length].name}</button>
-        <button type="button" data-step="1">${PIERCINGS[(i + 1) % PIERCINGS.length].name} ›</button>
+        <button type="button" data-step="-1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> ${PIERCINGS[(i - 1 + PIERCINGS.length) % PIERCINGS.length].name}</button>
+        <button type="button" data-step="1">${PIERCINGS[(i + 1) % PIERCINGS.length].name} <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </nav>
     </article>`;
 }
@@ -189,7 +189,7 @@ function goHome() {
   halo.material.opacity = 0;
   flyTo(HOME.pos.clone(), HOME.target.clone());
   history.replaceState(null, "", location.pathname);
-  document.title = "pierce.w.seika · A Gothic Piercing Atlas";
+  document.title = "pierce.w.seika · Piercings in San Fernando, Pampanga";
 }
 
 function applyJewelryVisibility() {
