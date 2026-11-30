@@ -245,7 +245,7 @@ function setupHero() {
 // ------------------------------------------------------------------ dripping band edges
 // Each band gets an SVG along its bottom edge: a wavy rim with drips of different lengths, some oozing, some dropping.
 function drips() {
-  document.querySelectorAll(".extra").forEach((sec, n) => {
+  document.querySelectorAll(".hero, .extra").forEach((sec, n) => {
     let seed = 7 + n * 101;
     const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
     const W = 1440, B = 14;
