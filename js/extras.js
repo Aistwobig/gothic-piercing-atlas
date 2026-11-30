@@ -1,5 +1,5 @@
 // The sections under the 3D atlas. All the details come from site.js.
-import { SITE } from "./site.js";
+import { SITE, GALLERY } from "./site.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -37,6 +37,36 @@ function renderSocials() {
     `<a href="${esc(s.url(SITE[s.key]))}" target="_blank" rel="noopener" aria-label="${s.label}">${icon(s.key)}</a>`).join("");
 }
 
+// ------------------------------------------------------------------ gallery + lightbox
+function renderGallery() {
+  const grid = $("#gallery-grid");
+  if (!GALLERY.length) {                                  // no photos yet: empty gothic frames
+    grid.innerHTML = Array.from({ length: 6 }, (_, i) => `
+      <figure class="g-item empty" style="--d:${i * 70}ms"><div class="g-ph" aria-hidden="true">✠</div>
+        <figcaption>Photo coming soon</figcaption></figure>`).join("");
+    return;
+  }
+  grid.innerHTML = GALLERY.map((g, i) => `
+    <figure class="g-item" style="--d:${i * 70}ms">
+      <button type="button" data-i="${i}" aria-label="Open photo: ${esc(g.caption || "piercing")}">
+        <img src="${esc(g.src)}" alt="${esc(g.caption || "Piercing by " + SITE.name)}" loading="lazy">
+      </button>
+      ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
+    </figure>`).join("");
+  const box = $("#lightbox"), img = box.querySelector("img"), cap = box.querySelector("p");
+  let at = 0;
+  const show = (i) => {
+    at = (i + GALLERY.length) % GALLERY.length;
+    img.src = GALLERY[at].src; img.alt = GALLERY[at].caption || ""; cap.textContent = GALLERY[at].caption || "";
+  };
+  grid.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { show(+b.dataset.i); box.showModal(); } });
+  box.addEventListener("click", (e) => {
+    const nav = e.target.closest("[data-nav]");
+    if (nav) show(at + Number(nav.dataset.nav)); else if (e.target === box || e.target.closest(".lb-close")) box.close();
+  });
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); });
+}
+
 // reveal sections as they scroll into view
 function reveal() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
@@ -45,4 +75,5 @@ function reveal() {
 }
 
 renderSocials();
+renderGallery();
 reveal();

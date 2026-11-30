@@ -18,3 +18,11 @@ export const SITE = {
   location: "",            // e.g. "Studio name, Street, City"
   hours: "",               // e.g. "Tue–Sat · 11am–7pm"
 };
+
+// ================================================================
+//  GALLERY: put photos in the  images/gallery/  folder, then list them here.
+//  Square-ish photos look best. Until there are photos, empty frames are shown.
+//  { src: "images/gallery/helix.jpg", caption: "Double helix, healed" },
+// ================================================================
+export const GALLERY = [
+];

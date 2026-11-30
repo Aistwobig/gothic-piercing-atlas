@@ -29,6 +29,7 @@
     <p class="tagline">A gothic piercing atlas</p>
     <nav class="topnav" aria-label="Sections">
       <a href="#stage">Atlas</a>
+      <a href="#gallery">Gallery</a>
       <a href="#socials">Socials</a>
     </nav>
   </header>
@@ -72,6 +73,23 @@
   </main>
 
   <div class="extras">
+    <!-- ============================== GALLERY ============================== -->
+    <section class="extra" id="gallery" aria-labelledby="gallery-h">
+      <div class="sec-head">
+        <p class="eyebrow">Fresh &amp; healed</p>
+        <h2 id="gallery-h">Gallery</h2>
+        <p>Real work, real people. Tap a photo to see it bigger.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lb-close" aria-label="Close">✕</button>
+      <button type="button" class="lb-nav prev" data-nav="-1" aria-label="Previous photo">‹</button>
+      <img alt="">
+      <button type="button" class="lb-nav next" data-nav="1" aria-label="Next photo">›</button>
+      <p></p>
+    </dialog>
+
     <!-- ============================== SOCIALS ============================== -->
     <section class="extra" id="socials" aria-labelledby="socials-h">
       <div class="sec-head">
